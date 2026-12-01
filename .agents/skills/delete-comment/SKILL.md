@@ -15,3 +15,5 @@ Read the surrounding implementation and tests before classifying a comment. Pres
 | Decision Record | Preserve the choice and its rationale in the relevant ADR under `docs/adr/`, creating a short ADR if needed. Remove the migrated comment unless it explains a CI setting such as a runner pin, permission, or disabled check. Keep that rationale beside the setting. |
 
 Keep useful local explanations when they help a reader understand the code. If the evidence is inconclusive, keep the comment and note the uncertainty. Verify the affected behavior and report removed comment-only lines separately from inline edits, along with the issues and ADRs that capture the follow-up.
+
+The four comment categories are adapted from [Matt Pocock's comment-audit prompt](https://x.com/mattpocockuk/status/2123798388227403983).
