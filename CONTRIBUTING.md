@@ -1,15 +1,14 @@
 # Contributing to theHarvester
 
-Thank you for helping improve theHarvester. This guide explains how to propose a focused change, test it safely, and submit evidence that makes review straightforward.
-
 ## Before you start
 
 - Search the [issues](https://github.com/laramies/theHarvester/issues) and [pull requests](https://github.com/laramies/theHarvester/pulls) for existing work.
 - Open an issue before investing in a large feature, dependency change, or user-visible behavior change.
 - Keep each pull request to one logical change. Leave unrelated cleanup and reformatting for separate work.
-- Base contribution branches on the current upstream `dev` branch.
 
-For a bug report, include a minimal reproduction, expected and actual behavior, operating system, Python version, and only the output needed to diagnose the problem. Remove credentials, account information, private target data, and raw API responses.
+Use the [bug report form](https://github.com/laramies/theHarvester/issues/new?template=bug_report.yml) for a minimal, sanitized reproduction.
+
+Use `uv run python tools/planning_repo.py [reference]` to keep planning in the intended fork or explicitly referenced repository. Configure your fork with `git config --local agentSkills.issueTracker YOUR-ACCOUNT/theHarvester`.
 
 ## Set up a development environment
 
@@ -26,37 +25,13 @@ git switch -c fix/short-description upstream/dev
 uv sync --all-groups
 ```
 
-Use a short branch name that describes the change, such as `fix/certspotter-pagination` or `feature/source-name`.
-
 ## Make a focused change
 
-- Match the surrounding code and reuse existing configuration, transport, parsing, and result-normalization helpers.
-- Tests are especially helpful for bug fixes and new behavior, but they are not required for every contribution. If you can add one, start with the nearest existing test.
-- Use descriptive names and type annotations where they improve the changed code.
-- Do not add dependencies or configuration options unless the change requires them.
-- You are responsible for every submitted change, including AI-assisted code. Read it, understand it, and test it before opening a pull request.
+Reuse the existing helpers and add focused regression coverage where it can demonstrate a changed behavior. Read and test the code you submit, including AI-assisted changes.
 
 ### Discovery providers
 
-Register an ordinary provider with one `SourceSpec` catalog entry and one `SOURCE_FACTORIES` entry. Do not edit CLI orchestration, persistence, or output code: the catalog drives selection/help/activity metadata and the shared runner owns construction, collection, and completed-result output.
-
-If you can add coverage for a new or changed discovery provider, keep it focused and mock HTTP, DNS, and provider responses. Tests must not require API keys or external network access. [The Baidu discovery tests](tests/discovery/test_baidusearch.py) are a small example you can copy and adapt.
-
-Useful cases include:
-
-- missing credentials and configuration;
-- non-success responses, timeouts, and malformed or empty data;
-- pagination and retry termination;
-- normalized, deduplicated results.
-
-Every canonical provider has one offline contract module covering its declared lifecycle, marked with
-`pytest.mark.provider_contract("source-name")`. The catalog-derived coverage
-gate fails when a catalog entry has no contract, when a contract names an
-unknown source, or when two modules claim the same source. Add the marker to
-the provider's deterministic contract module; do not maintain a second source
-list in tests.
-
-Use the shared transport when it can represent the request. If a provider requires behavior the shared transport does not support, keep the exception local and explain it in the pull request. Never log credentials, account information, private target data, or raw API responses.
+Follow the [provider implementation guide](docs/wiki/How-to-add-a-new-module.md) for adapter lifecycle, transport, and registration. Add one offline test module marked with `pytest.mark.provider_contract("source-name")` for each canonical source. The [Baidu discovery tests](tests/discovery/test_baidusearch.py) show how to mock provider coverage.
 
 ## Test safely
 
@@ -75,21 +50,15 @@ uv run pytest
 uv run ty check
 ```
 
-Persistence and interchange changes must prove canonical export and import round trips. HarvestView changes must pass a separate real-browser check covering the affected operator workflow.
+For persistence and interchange changes, test canonical export and import round trips. For HarvestView changes, use the [browser suite](.github/workflows/harvestview-e2e.yml) to verify the affected operator workflow.
 
-Routine verification must use mocks, local fixtures and services, RFC-reserved domains, and TEST-NET addresses. The test harness blocks external Python socket traffic unless a test is marked `live_network` and pytest is invoked with both `--run-live-network` and `-m live_network`. A live-marked test never satisfies the provider-contract coverage gate.
+Use mocks, local fixtures and services, RFC-reserved domains, and TEST-NET addresses. The [test harness](tests/conftest.py) blocks external Python socket traffic by default. Intentional live tests require a `live_network` marker and both `--run-live-network` and `-m live_network`.
 
-Do not run broad or active reconnaissance against third-party targets. If live verification is essential, use only a target you own or are explicitly authorized to test, limit the request scope, and keep collected data out of commits, issues, and pull requests. The manually dispatched provider workflow uses `mozilla.org` for small passive CLI crash smokes. Those runs can detect packaging, credential, or provider drift; they are not conformance tests and should not be retried merely to obtain more results.
-
-Pull requests targeting `dev` also run the default pytest suite on Windows Server 2025 with Python 3.14. The local HTTPS fixtures generate temporary certificates using the locked development dependencies.
-
-CI runs additional source smoke tests, CodeQL, dependency review, and container checks. Contributors do not need to reproduce broad live-source checks locally.
+Live verification requires explicit authorization for the target and activity. Limit requests and keep collected data out of commits, issues, and pull requests. See [Responsible Use and Scope](docs/wiki/Responsible-Use-and-Scope.md).
 
 ## Open a pull request
 
 Push the topic branch to your fork and open a pull request against `laramies/theHarvester:dev`.
-
-During review, use [CODING_STANDARDS.md](CODING_STANDARDS.md) for the judgment-based checks that complement automated verification.
 
 The pull request should include:
 
@@ -109,14 +78,14 @@ When GitHub access fails, run `gh api user --silent` in the same host context us
 
 When cutting a release, update the package version in `theHarvester/__init__.py` and the release heading in `CHANGELOG.md` together.
 
-Manually dispatch the **Release validation** workflow against the exact release branch or tag. For example:
+Manually dispatch the **Release validation** workflow against the exact release branch or tag. For a release branch, enable the dated changelog heading check:
 
 ```bash
-gh workflow run provider-smoke.yml --ref dev -f run_live=false
+gh workflow run provider-smoke.yml --ref dev -f require_release_heading=true -f run_live=false
 ```
 
-This composes the Python, real-browser HarvestView, package, and container checks
-on clean GitHub-hosted runners. Maintainers with explicit authorization may set
+Tag dispatches enable the heading check automatically. The [workflow](.github/workflows/provider-smoke.yml) composes Python, HarvestView browser, package, and container checks.
+Maintainers with explicit authorization may set
 `run_live=true` to add bounded P0 provider checks against `mozilla.org`; the live
 lane never enables DNS or direct target interaction.
 

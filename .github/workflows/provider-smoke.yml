@@ -3,6 +3,10 @@ name: Release validation
 on:
   workflow_dispatch:
     inputs:
+      require_release_heading:
+        description: Require a dated changelog heading for the package version
+        default: false
+        type: boolean
       run_live:
         description: Run bounded P0 provider checks against mozilla.org
         required: true
@@ -15,6 +19,8 @@ permissions:
 jobs:
   python-ci:
     uses: ./.github/workflows/theHarvester.yml
+    with:
+      require_release_heading: ${{ inputs.require_release_heading || github.ref_type == 'tag' }}
 
   harvestview-e2e:
     uses: ./.github/workflows/harvestview-e2e.yml

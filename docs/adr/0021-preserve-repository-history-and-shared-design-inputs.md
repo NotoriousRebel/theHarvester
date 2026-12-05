@@ -1,5 +1,5 @@
 # Preserve useful history and shared design inputs
 
-The blame ignore list identifies the repository-wide Black and isort pass in PR #1492 so line attribution can reach the last substantive edit.
+Blame skips the repository-wide formatter pass in PR #1492 so it can identify the last substantive edit. The revision lives in [.git-blame-ignore-revs](../../.git-blame-ignore-revs).
 
-Impeccable may create workspace directories below the root. The unanchored ignore patterns cover local state at every depth, while the explicit exceptions keep shared design and configuration inputs under version control.
+Impeccable workspaces can be nested. The unanchored [.gitignore](../../.gitignore) patterns leave local state out of Git at every depth while allowing shared design and configuration inputs to be tracked.

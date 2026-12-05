@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security reports are accepted for the current `master` branch and the latest published release. Fixes are developed against `master`; backports to older releases are not guaranteed.
+Security reports are accepted for the current `master` branch and the latest published release. Maintainers coordinate private development of fixes against `master`. Backports to older releases are not guaranteed.
 
 ## Report a vulnerability
 

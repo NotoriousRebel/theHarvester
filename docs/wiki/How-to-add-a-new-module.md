@@ -1,89 +1,41 @@
 # How to add a new discovery module
 
-Start with [CONTRIBUTING.md](https://github.com/laramies/theHarvester/blob/dev/CONTRIBUTING.md) for branch, environment, testing, and pull-request guidance. Search existing issues and pull requests before implementing a provider.
+Use [CONTRIBUTING.md](https://github.com/laramies/theHarvester/blob/dev/CONTRIBUTING.md) for planning, setup, safe testing, and pull requests.
 
 ## 1. Confirm the provider contract
 
-Read the provider's current API documentation and terms. Identify:
+Read the provider's current API documentation and terms. Identify the required credentials, supported query scope, stable evidence fields, and the smallest request sequence that answers the query. Decide how pagination, retries, and polling stop, including how to distinguish a valid empty response from incomplete coverage.
 
-- authentication fields and whether credentials are required;
-- request limits, pagination, retries, and termination behavior;
-- stable response fields that can become hosts, emails, IPs, ASNs, URLs, or people;
-- the smallest request sequence needed for one domain.
-
-Do not add provider prices or quotas to repository documentation; link to provider-owned documentation instead.
+Link to provider-owned pricing and plan quotas. Document the bounds the adapter enforces, including when a result limit and a request or spending limit differ.
 
 ## 2. Implement the adapter
 
-Create the adapter under [`theHarvester/discovery/`](https://github.com/laramies/theHarvester/tree/dev/theHarvester/discovery). Reuse the shared fetcher, configuration, parser, and result-normalization behavior where it fits.
+Put the adapter in [`theHarvester/discovery/`](https://github.com/laramies/theHarvester/tree/dev/theHarvester/discovery). Reuse shared transport, configuration, parsing, and normalization where they fit. Declare only result routes backed by the provider's response, and check the adapter returns normalized, deduplicated evidence.
 
-An adapter normally provides:
-
-- an initializer for the target and local result sets;
-- an asynchronous `process()` method returning `SourceExecutionReport | None`;
-- only the getters it actually supports, such as `get_hostnames()`, `get_emails()`, `get_ips()`, `get_asns()`, `get_urls()`, or `get_results()`.
-
-Do not return fields the provider did not supply. Normalize and deduplicate before returning results.
-
-Return one of these values from `process()`:
-
-| Return | Meaning |
-| --- | --- |
-| `None` | The provider conversation completed normally, including a valid zero-result response. |
-| `SourceExecutionReport('completed', reason)` | The source stopped successfully before its natural end, such as after reaching the requested result limit. |
-| `SourceExecutionReport('failed', reason)` | A provider or transport failure ended the source. |
-| `SourceExecutionReport('rate-limited', reason)` | A terminal rate limit ended the source. |
-| `SourceExecutionReport('partial', reason)` | The provider confirmed incomplete coverage. |
-
-Use a stable provider-specific reason. Do not define mutable `execution_status` or `stop_reason` fields. The source runner rejects either field before execution and before evidence collection. It owns finalization, promotes incomplete reports with retained normalized evidence to `partial`, and records a normal zero-result completion as `completed` with `no-results`.
+Use asynchronous `process()` with `None` for normal completion and a [`SourceExecutionReport`](https://github.com/laramies/theHarvester/blob/dev/theHarvester/lib/source_execution.py) with a stable reason for an early stop. Check [the source-runner tests](https://github.com/laramies/theHarvester/blob/dev/tests/lib/test_source_runner.py) for how the runner finalizes empty, incomplete, and cancelled executions.
 
 ### Own the provider conversation
 
-A provider conversation is the related request sequence for one source execution: initial request, pagination, retries or polling, and final response handling. Give that sequence one explicit owner.
+Give the related requests for one provider and authorized target a single owner. Open one `AsyncFetcher.open_session()` with the supplied proxy flag, pass it to shared fetch methods with `session=`, and close it in the owner. Keep the default cookie jar when requests depend on earlier responses. Use `aiohttp.DummyCookieJar()` for independent probes, such as takeover checks, that must not influence one another. Keep session state confined to a single source execution.
 
-- Reuse one `AsyncFetcher.open_session()` for related requests so the connection pool, headers, cookie jar, and chosen proxy identity remain stable. The source runner pins one selected proxy for the execution; use the supplied proxy flag when opening the session, pass the borrowed session to shared fetch methods with `session=`, and let only the outer owner close it.
-- Keep the default cookie jar when later provider requests may depend on earlier responses. Use `aiohttp.DummyCookieJar()` for deliberately independent probes, such as takeover candidates, so one target cannot influence another.
-- Scope a session to one provider and authorized target. Never share cookies, authentication state, or proxy identity across source executions or unrelated targets.
-- Preserve cancellation while closing every owned session, response, task, and connector. Cover both successful completion and interruption in focused tests.
-- Treat session construction and teardown as adapter lifecycle stages. Preserve the existing TLS and timeout policy unless the source contract explicitly changes, return a `SourceExecutionReport` for ordinary lifecycle failures, and let native cancellation propagate.
-- Before extending a shared fetcher interface, audit positional callers and every owned-versus-borrowed branch. New optional parameters must not reinterpret existing calls.
+Preserve the shared TLS and timeout policy unless the provider contract requires an exception. Return a report for ordinary setup or teardown failures, and let cancellation propagate while releasing owned resources. Before changing a shared fetcher signature, audit positional callers and the owned and borrowed session paths.
 
-The completion check is an offline test in which a later page depends on state established by an earlier page, plus a cleanup assertion proving the provider session closes.
+Add an offline test showing state from an earlier request survives into a dependent request, where applicable. Assert cleanup both after normal completion and after cancellation. See [provider session lifecycle tests](https://github.com/laramies/theHarvester/blob/dev/tests/discovery/test_provider_session_lifecycle.py).
 
 ## 3. Register the source
 
-Add one catalog entry in [`theHarvester/lib/source_catalog.py`](https://github.com/laramies/theHarvester/blob/dev/theHarvester/lib/source_catalog.py) and one factory entry in [`theHarvester/lib/source_runner.py`](https://github.com/laramies/theHarvester/blob/dev/theHarvester/lib/source_runner.py). The catalog supplies CLI help, source selection, and activity classification. The factory constructs the adapter. The runner collects declared result routes and persists them with the completed run.
-
-Keep the public source identifier stable and use the same spelling everywhere.
+Add one entry in the [source catalog](https://github.com/laramies/theHarvester/blob/dev/theHarvester/lib/source_catalog.py) and one factory in the [source runner](https://github.com/laramies/theHarvester/blob/dev/theHarvester/lib/source_runner.py). Classify activity by the requests the adapter actually makes. Keep the public source identifier stable and use it consistently across code, configuration, tests, and docs.
 
 ## 4. Add credentials when needed
 
-If the source accepts an API key:
-
-1. Add the empty credential fields to [`theHarvester/data/api-keys.yaml`](https://github.com/laramies/theHarvester/blob/dev/theHarvester/data/api-keys.yaml).
-2. Register those fields in `Core._API_KEY_FIELDS`.
-3. Add the matching `Core` accessor used by the adapter.
-4. Fail clearly when required credentials are missing. If a key is optional, preserve the documented keyless behavior.
-
-Never log credentials or include real keys in tests, examples, commits, issues, or pull requests.
+Add empty fields to the [packaged key template](https://github.com/laramies/theHarvester/blob/dev/theHarvester/data/api-keys.yaml) and wire them to the adapter through [`Core`](https://github.com/laramies/theHarvester/blob/dev/theHarvester/lib/core.py). Check that missing required credentials produce a clear outcome and optional credentials preserve the documented keyless path.
 
 ## 5. Add focused coverage
 
-[The Baidu discovery tests](https://github.com/laramies/theHarvester/blob/dev/tests/discovery/test_baidusearch.py) are a small example that can be copied and adapted. They replace network fetching with `pytest` `monkeypatch` and assert normalized results.
-
-Useful cases include:
-
-- successful parsing;
-- missing required credentials;
-- non-success, timeout, empty, or malformed responses;
-- pagination and termination;
-- the returned execution report for incomplete work and `None` for normal completion;
-- normalized and deduplicated results.
-
-Tests must not require external network access or real provider credentials.
+Follow the [offline provider contract requirement in CONTRIBUTING.md](https://github.com/laramies/theHarvester/blob/dev/CONTRIBUTING.md#discovery-providers). Use fixtures to show that results and stop reasons agree with the provider contract, including any limit that leaves retained evidence incomplete.
 
 ## 6. Update operator documentation
 
-Add the source to the README matrix with its result routes, activity class, and credential requirement. The matrix contract test checks those values against the catalog entry.
+Add a row to the [README source matrix](https://github.com/laramies/theHarvester/blob/dev/README.md#discovery-sources). See [the matrix contract tests](https://github.com/laramies/theHarvester/blob/dev/tests/test_readme.py) for checked columns.
 
-In the pull request, link the provider API documentation and explain any intentional exception to shared transport behavior.
+In the pull request, link to the provider's API documentation and explain any intentional exception to shared transport behavior.

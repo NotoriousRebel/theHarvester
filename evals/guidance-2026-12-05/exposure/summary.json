@@ -1,0 +1,83 @@
+{
+  "base_instruction_sha256": "0ae44fc18357509f4f2964bcbe8e9119e9671d4e7a0f6386c28e9c53910fb78f",
+  "broker_calls": 449,
+  "broker_calls_with_ignored_extra_fields": 3,
+  "checks_failed": [],
+  "completed_trial_exposure_by_condition": {
+    "A": {
+      "available_unexposed": 89,
+      "full_range_open": 14,
+      "listed_only": 58,
+      "partial_range_open": 9,
+      "prompt_only": 3,
+      "search_snippet": 7
+    },
+    "B": {
+      "full_range_open": 12,
+      "listed_only": 54,
+      "partial_range_open": 3,
+      "unavailable": 111
+    },
+    "C": {
+      "full_range_open": 3,
+      "unavailable": 177
+    }
+  },
+  "condition_trees_reconciled": true,
+  "controller_rpc_checks": {
+    "thread_declares_empty_environments_and_capability_roots": true,
+    "thread_disallows_provider_model_fallback": true,
+    "thread_starts_ephemeral_read_only": true,
+    "turn_declares_empty_environments": true,
+    "turn_passes_one_text_item_from_prompt": true
+  },
+  "doc_count": 60,
+  "document_rows": 540,
+  "documents_by_category": {
+    "domain": 22,
+    "other_guidance": 34,
+    "root": 1,
+    "template": 3
+  },
+  "input_sha256": {
+    "base.tar": "23ffa74dbb27feb8351cd275b4efc143fa7d47581d3ed16c6e57a9dfc59e6f78",
+    "conditions.json": "cc3b7235e0a01dce69735d041bd4be3bd96511ef34f082cdf17b6eed6ac52eb2",
+    "model.py": "de1d89a9a98a6fc040f6a03c0a3b0eb30e11d5eb7590f53be87c606f4462bd1a",
+    "prepare.py": "9534c0bac53d9944f9e612478fdd5d623be91666c975feacce193ac0642cb0dd",
+    "preregistration.json": "01b9a947fda3459ad0f4a064d20724946ed213bc74496e2f2b5fce0bbfc6f13c",
+    "trace_audit.py": "83586b1595b637f5d6602bbaf0b3c33c77e0f6c6a581156e1585741f881946ea"
+  },
+  "limits": [
+    "Audits client-side prompt content, app-server start fields saved to tape, replayed tool responses and result trees.",
+    "Controller passes empty thread and turn environments and explicit capability roots. The controller logs reported instruction sources and thread environments, not a complete provider request or turn RPC event stream.",
+    "Server/provider system injection and unlogged metadata are not observable here. Tool-exposure counts describe broker outputs, not model attention.",
+    "Extra dynamic arguments are counted but not saved. The broker ignores them regardless of the declared input schema, and replay verifies the returned response.",
+    "Search scanned-file counts describe broker work. Only returned hit paths and line numbers represent model-visible snippet exposure.",
+    "Filename listing is tracked independently of returned lines. Prompt receipt is tracked independently of other access. Full-range opens require complete, unclipped lines across one or several calls.",
+    "Non-trial preflight starts never received the task prompt. Their instruction-source contents and all transcript payloads are omitted."
+  ],
+  "preflight": {
+    "complete_lines": true,
+    "starts": [
+      {
+        "base_instructions_match": true,
+        "environments_empty": true,
+        "instruction_source_count": 1,
+        "model_matches": true,
+        "seq": 1
+      },
+      {
+        "base_instructions_match": true,
+        "environments_empty": true,
+        "instruction_source_count": 0,
+        "model_matches": true,
+        "seq": 2
+      }
+    ],
+    "transcript_sha256": "344bf274efd125a90db8df0209d5ec1f76b7a7ff4b8460d25c716ec819b8cf59"
+  },
+  "trial_count": 9,
+  "trial_status_counts": {
+    "completed": 9
+  }
+}

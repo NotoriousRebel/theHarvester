@@ -1,12 +1,45 @@
 from __future__ import annotations
 
+import os
+import re
 import subprocess
 import tarfile
 import tomllib
 import zipfile
 from pathlib import Path
 
+from packaging.version import Version
+
+from theHarvester import __version__
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_changelog_tracks_package_version() -> None:
+    changelog = (REPO_ROOT / 'CHANGELOG.md').read_text(encoding='utf-8')
+    headings = re.findall(r'^## (.+)$', changelog, flags=re.MULTILINE)
+    assert headings, 'CHANGELOG.md has no release headings'
+
+    unreleased = headings[0] == '[Unreleased]'
+    published_headings = headings[1:] if unreleased else headings
+    versions = []
+    for heading in published_headings:
+        match = re.fullmatch(r'\[([^]]+)\] - \d{4}-\d{2}-\d{2}', heading)
+        assert match, f'Expected a dated release heading, found {heading!r} in CHANGELOG.md'
+        versions.append(Version(match[1]))
+
+    assert versions, 'CHANGELOG.md has no dated release headings'
+    assert versions == sorted(set(versions), reverse=True), 'CHANGELOG.md releases must be unique and newest first'
+
+    package_version = Version(__version__)
+    latest_release = versions[0]
+    require_release = os.environ.get('HARVESTER_REQUIRE_RELEASE_HEADING') == 'true'
+    if unreleased and not require_release:
+        assert package_version >= latest_release, f'Package version {package_version} predates changelog release {latest_release}'
+    else:
+        assert package_version == latest_release, (
+            f'CHANGELOG.md needs a dated [{package_version}] heading as its newest release, found [{latest_release}]'
+        )
 
 
 def test_release_artifacts_include_the_canonical_license(tmp_path: Path) -> None:

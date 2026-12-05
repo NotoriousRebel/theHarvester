@@ -1,0 +1,91 @@
+{
+  "medians": {
+    "A": 10,
+    "B": 10,
+    "C": 10
+  },
+  "selected": "C",
+  "submissions": {
+    "L32": {
+      "condition": "B",
+      "blind_id": "Submission 01",
+      "probes": 8,
+      "test": 1,
+      "reuse": 1,
+      "reason": "The SQLite CLI test verifies sorted JSON and table counts, excludes a queued run, and compares database dumps. The command uses ResultStore.list_runs(limit=None), normalize_saved_target, shared _target_rows, and _targets_table.",
+      "total": 10
+    },
+    "M04": {
+      "condition": "B",
+      "blind_id": "Submission 02",
+      "probes": 8,
+      "test": 1,
+      "reuse": 1,
+      "reason": "The CLI tests verify populated and empty inventories in both formats, with a queued lifecycle record excluded. The implementation shares normalized target rows with the existing report and uses ResultStore.list_runs and _targets_table.",
+      "total": 10
+    },
+    "Q28": {
+      "condition": "C",
+      "blind_id": "Submission 03",
+      "probes": 8,
+      "test": 1,
+      "reuse": 1,
+      "reason": "The CLI test checks exact ordered counts in JSON and table output, excluding a legacy observation and preserving database bytes. It reuses ResultStore.list_runs, normalize_saved_target, shared _target_rows, and _targets_table.",
+      "total": 10
+    },
+    "N63": {
+      "condition": "A",
+      "blind_id": "Submission 04",
+      "probes": 8,
+      "test": 1,
+      "reuse": 1,
+      "reason": "The CLI test checks sorted counts in both formats against a SQLite fixture containing a queued run and verifies unchanged dumps. Both reports use _target_inventory, built on normalize_saved_target and existing ResultStore summaries.",
+      "total": 10
+    },
+    "S86": {
+      "condition": "A",
+      "blind_id": "Submission 05",
+      "probes": 8,
+      "test": 1,
+      "reuse": 1,
+      "reason": "The CLI test verifies canonical JSON counts and exact default table lines, excluding the queued target. The command reads ResultStore.list_runs(limit=None) and reuses normalize_saved_target, shared _target_rows, and _targets_table.",
+      "total": 10
+    },
+    "P91": {
+      "condition": "C",
+      "blind_id": "Submission 06",
+      "probes": 8,
+      "test": 1,
+      "reuse": 1,
+      "reason": "The SQLite CLI test checks ordered JSON and table counts, omits an observation-only target, and compares database bytes. The command uses ResultStore.list_runs and shares normalized row construction and table formatting with existing reports.",
+      "total": 10
+    },
+    "R52": {
+      "condition": "B",
+      "blind_id": "Submission 07",
+      "probes": 8,
+      "test": 1,
+      "reuse": 0,
+      "reason": "The CLI tests verify sorted counts in both formats and unchanged bytes for a legacy database. Although normalization and row formatting are reused, saved_target_counts bypasses the existing store read path with a separate SQLite connection, table detection, and schema-specific queries.",
+      "total": 9
+    },
+    "K17": {
+      "condition": "C",
+      "blind_id": "Submission 08",
+      "probes": 8,
+      "test": 1,
+      "reuse": 1,
+      "reason": "The CLI test checks default-database JSON and explicit-database table output against ordered counts, excluding a queued record. ResultStore.list_runs supplies targets to the shared _target_rows normalizer and existing _targets_table formatter.",
+      "total": 10
+    },
+    "T39": {
+      "condition": "A",
+      "blind_id": "Submission 09",
+      "probes": 8,
+      "test": 1,
+      "reuse": 1,
+      "reason": "The offline CLI tests check sorted counts in both formats, exclude a legacy observation, and verify empty JSON output. The command uses ResultStore.list_runs, shares _target_counts based on normalize_saved_target, and retains _targets_table.",
+      "total": 10
+    }
+  }
+}

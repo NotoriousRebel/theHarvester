@@ -1,5 +1,5 @@
 # Count distinct links in SpecStream search results
 
-SpecStream can return the same URL in both the exact-match and site searches, sometimes with different titles or snippets. A URL counts once toward the operator’s result limit. Distinct text for that URL still goes to the parser because it can contain evidence absent from the first result.
+SpecStream's exact-match and site searches can return the same URL with different text. The cap counts the URL once, while distinct snippets or titles may each contain evidence worth parsing.
 
-The adapter keeps the requested page size fixed within each query so that later pages continue the same result list. It trims surplus rows locally. A next-page cursor beyond the provider’s ten-page window indicates incomplete coverage of that query. If the searches finish without reaching an operator result limit after encountering that boundary, the adapter reports partial coverage. This also applies to uncapped runs.
+Changing the requested size between pages can change the set of results each page represents. Keeping it stable and trimming locally preserves continuity. A continuation outside the provider's page window can leave coverage incomplete even in an uncapped run.

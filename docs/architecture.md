@@ -1,49 +1,29 @@
 # theHarvester architecture
 
-These rules govern the 5.0.0 development line on `dev`. [GLOSSARY.md](../GLOSSARY.md) defines the domain terms; the source catalog, type declarations, CLI help, and OpenAPI document define exact interfaces.
-
-When changing a rule, update this guide, the affected code, regression coverage, and operator documentation in the same PR. Update the glossary when the meaning of a term changes. Record a new decision only when the trade-off is hard to reverse and would otherwise surprise a future contributor.
-
-For release procedures and checks, read [CONTRIBUTING.md](../CONTRIBUTING.md#prepare-a-release).
+The [glossary](../GLOSSARY.md) defines the domain language. The [ADRs](adr/) explain consequential choices. CLI help and OpenAPI describe the supported interfaces. [CONTRIBUTING.md](../CONTRIBUTING.md#prepare-a-release) covers releases.
 
 ## Product boundary
 
-- theHarvester is a finite, one-shot enumerator. Each invocation or submitted run has an explicit target, selected sources or actions, limits, and a terminal outcome.
-- The CLI, authenticated REST API, and HarvestView use the same normalized terminal evidence. HarvestView provides the local browser interface for submitting and reviewing runs.
-- The local API owns durable run records, reusable schedules, and one isolated worker. Every scheduled target becomes an ordinary finite run record; schedule policy and dispatch state remain separate from terminal evidence.
+theHarvester runs finite enumerations against operator-selected targets. The CLI, authenticated local API, and HarvestView share a normalized evidence model. The API gives each submission a durable run record and uses one isolated local worker. Schedules submit ordinary runs through that queue and keep their policy outside portable evidence. See [run lifecycle](adr/0003-run-worker-lifecycle.md) and [scheduling](adr/0006-schedule-finite-runs-through-a-private-control-plane.md).
 
 ## Authorization and scope
 
-- Every provider, DNS, or direct action stays within the operator's explicit target and selected activity. P0, P1, and P2 describe observable network behavior, not confidence or importance.
-- The authorized hostname boundary is the operator's exact DNS name after canonicalization. A leading `www.` label is part of that boundary and is never stripped as a convenience alias of the registrable domain.
-- P0 sources query existing providers or datasets. P1 actions query DNS about authorized names or addresses. P2 actions contact a target endpoint or cause equivalent direct interaction.
-- DNS wildcard controls use fresh, high-entropy nonce labels at the applicable closest-encloser depth to learn wildcard responses. Their answers remain validation evidence, never discovered subdomains.
-- Scope-extension candidates and external relationships remain review evidence. An operator decision is the only path that promotes them into a later run's authorized scope.
-- ASN labels, registry records, BGP origins, RPKI states, DNS answers, and endpoint responses remain time-bound evidence. None establishes ownership, legal control, reachability, or authorization by itself.
+The operator's canonical DNS name defines the authorized subtree, including any leading `www.`. If a passive provider requires a different query term, the original target still governs which results are in scope. P0, P1, and P2 classify the traffic caused by the selected activity, including activity delegated to a provider. See [exact hostname scope](adr/0007-keep-operator-hostname-as-exact-scope.md).
+
+External relationships and scope-extension candidates are review evidence. Adding one to a later run requires an explicit operator decision. Routing, registry, DNS, and endpoint observations describe what was observed at a particular time. Ownership, legal control, reachability, and authorization require their own evidence.
 
 ## Execution and lifecycle
 
-- The source catalog is the authority for canonical source names, aliases, credentials, result capabilities, and activity class. Explicit source names and capability selectors form a union; `all` selects every cataloged P0 source once.
-- A source adapter returns `None` for ordinary completion or an immutable `SourceExecutionReport` when it must preserve an explicit outcome or stop reason. The central source runner owns observation collection, result counting, no-result classification, exception handling, and final source status.
-- A result limit of zero removes the shared local cap on results and pages. Adapters continue until the provider is exhausted, but source-owned quotas, protocol maxima, response limits, and runtime safety bounds still apply. A source that stops at one of those boundaries must report an explicit partial outcome and stop reason.
-- Source execution statuses are `completed`, `partial`, `failed`, `rate-limited`, and `skipped`. Mutable adapter fields such as `execution_status` and `stop_reason` are rejected, including when an adapter raises or is cancelled.
-- HTTP proxy mode is fail-closed for supported HTTP(S) requests. If no configured proxy is available, execution makes no HTTP(S) request and terminates with the sanitized `proxy-unavailable` reason. DNS queries use the operator-selected recursive resolver vantages independently and may coexist with proxied HTTP(S); a configured proxy endpoint failure is recorded as `transport-error`.
-- Run lifecycle statuses are `queued`, `running`, `cancelling`, `cancelled`, `completed`, and `failed`. Terminal evidence status is independently `complete`, `partial`, or `failed`; retained evidence survives a later cancellation or process failure.
-- Run schedules support one-time, hourly, daily, weekly, and monthly recurrence. Daily, weekly, and monthly occurrences preserve the selected local wall-clock time; a monthly day that does not exist falls on that month’s final day.
-- After dispatching or skipping a scheduled occurrence, recurrence advances past missed due times without replaying each one. Dispatch reservations retain one run identity per occurrence and target across retries or restarts.
-- Imported runs enter as completed run records and execute no source or action. Action-only runs create independent run records instead of mutating the evidence of the run that supplied their candidate.
+The [source catalog](../theHarvester/lib/source_catalog.py) defines source names, capabilities, and activity classes. [Core](../theHarvester/lib/core.py) owns provider credential fields. The [source runner](../theHarvester/lib/source_runner.py) owns final outcomes. An adapter reports when a provider or safety boundary truncates coverage, including when the shared result limit is uncapped. See [provider pagination](adr/0011-respect-provider-pagination-and-retry-boundaries.md).
+
+Lifecycle state tracks execution. Terminal evidence status describes the completeness of what was retained. Imports and action-only submissions have their own records. Per-run HTTP proxy policy and per-resolver DNS traffic have separate transport boundaries. See [HTTP proxy mode](adr/0009-scope-proxy-mode-to-http-transport.md).
 
 ## Evidence and portability
 
-- A merged result is canonical by result kind and value. Source and action provenance, typed observations, execution outcomes, timestamps, and artifact metadata remain attached through deduplication and persistence.
-- API run details derive source contributions from saved provenance. Each row counts hostnames reported by that source, hostnames unique to it, and hostnames shared with other sources, plus the hostnames with retained DNS answers. The counts measure contribution within the run and saved DNS evidence, not independent corroboration or service reachability.
-- JSONL is the primary single-run interchange format: one summary record followed by sorted finding records. It retains terminal evidence status, producer outcomes, provenance, and supported structured observations.
-- SQLite is the canonical local multi-run store. Portable SQLite export contains every finalized evidence record, preserves original run IDs and canonical structured evidence, and excludes queue, cancellation, worker-lease, and legacy-observation state. Screenshot metadata travels with evidence; screenshot files remain separately managed artifacts.
-- Legacy JSON and XML remain supported grouped reports for existing consumers. They are presentation formats and do not replace JSONL or SQLite when lossless provenance and structured evidence are required.
+Merged results preserve provenance and typed observations so consumers can trace a finding to its producers. Source-contribution counts reflect saved results and DNS evidence within the run. Assessing corroboration requires knowing whether the sources are independent.
+
+JSONL is the portable single-run format. SQLite holds finalized evidence across runs. Portable SQLite excludes execution-control state, and screenshots travel separately from their metadata. Legacy JSON and XML serve existing grouped-report consumers. See [results and local data](wiki/Results-and-Local-Data.md).
 
 ## Architectural limits
 
-- Cross-run change projections are read-only views of finalized evidence. Alerts and automatic reactions remain deferred, and a scheduled occurrence only submits finite enumeration runs.
-- Cross-run source ranking remains a reporting decision. One run's source-contribution summary does not automatically select, disable, or rank sources.
-- Distributed workers, multi-host operation, PostgreSQL, and hosted multi-user authorization require measured demand and new decisions. The architecture remains SQLite-first and local-operator focused.
-- Automatic scope expansion remains deferred. Evidence can suggest a later target, while the operator controls every scope change.
+Cross-run comparisons are read-only views of finalized evidence. Automatic reactions, source selection based on contribution reports, and scope expansion remain outside the product boundary. Distributed workers, hosted multi-user authorization, and an alternative to SQLite would require measured demand and a new design decision.

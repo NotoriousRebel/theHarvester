@@ -1,7 +1,7 @@
 # Keep CI security checks reproducible
 
-The HarvestView browser job pins Ubuntu 24.04 because the pinned Playwright release supports that runner image. Update the image and browser tooling together when their support overlaps.
+The pinned Playwright release supports the Ubuntu 24.04 browser runner. Image and browser updates need overlapping support. See the [HarvestView browser workflow](../../.github/workflows/harvestview-e2e.yml).
 
-Use local `./` paths for reusable workflows. Scorecard can mistake the alternative self-repository notation for an unpinned dependency, so the zizmor configuration disables that specific rule.
+Scorecard can mistake the self-repository workflow notation for an unpinned dependency. Local workflow paths avoid this and explain the exception in [zizmor configuration](../../.github/zizmor.yml).
 
-Scorecard runs on changes to default-branch protection and refreshes its results on a schedule. The job needs access to commit and review history and check runs to compute its scores. Its scoped write permissions publish the public score and upload the SARIF results. CodeQL covers the same branches on push and pull requests and reads Actions metadata during analysis.
+Scorecard needs commit, review, and check history to compute its scores and scoped writes to publish and upload SARIF. CodeQL reads Actions metadata. CodeQL uses the same branch filter for its push and pull-request triggers; Scorecard has its own triggers. See [Scorecard](../../.github/workflows/scorecards.yml) and [CodeQL](../../.github/workflows/codeql-analysis.yml).

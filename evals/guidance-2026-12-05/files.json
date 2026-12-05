@@ -1,0 +1,936 @@
+[
+  {
+    "path": ".git-blame-ignore-revs",
+    "before_bytes": 41,
+    "after_bytes": 41,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "shared file outside treatment"
+  },
+  {
+    "path": ".gitattributes",
+    "before_bytes": 273,
+    "after_bytes": 273,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "shared file outside treatment"
+  },
+  {
+    "path": ".github/FUNDING.yml",
+    "before_bytes": 127,
+    "after_bytes": 127,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "shared file outside treatment"
+  },
+  {
+    "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+    "before_bytes": 3166,
+    "after_bytes": 3166,
+    "change": "retained",
+    "claims": {
+      "restates": 3,
+      "judgment": 2,
+      "enforceable": 8
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": ".github/ISSUE_TEMPLATE/config.yml",
+    "before_bytes": 247,
+    "after_bytes": 247,
+    "change": "retained",
+    "claims": {
+      "enforceable": 1,
+      "judgment": 1
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+    "before_bytes": 1994,
+    "after_bytes": 1994,
+    "change": "retained",
+    "claims": {
+      "judgment": 4,
+      "restates": 1,
+      "enforceable": 5
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": ".github/workflows/harvestview-e2e.yml",
+    "before_bytes": 1844,
+    "after_bytes": 1844,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "shared file outside treatment"
+  },
+  {
+    "path": ".github/workflows/scorecards.yml",
+    "before_bytes": 1503,
+    "after_bytes": 1503,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "shared file outside treatment"
+  },
+  {
+    "path": ".github/zizmor.yml",
+    "before_bytes": 197,
+    "after_bytes": 197,
+    "change": "retained",
+    "claims": {
+      "restates": 1
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "shared file outside treatment"
+  },
+  {
+    "path": ".gitignore",
+    "before_bytes": 1421,
+    "after_bytes": 1421,
+    "change": "retained",
+    "claims": {
+      "restates": 2
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "shared file outside treatment"
+  },
+  {
+    "path": ".python-version",
+    "before_bytes": 5,
+    "after_bytes": 5,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "shared file outside treatment"
+  },
+  {
+    "path": "AGENTS.md",
+    "before_bytes": 4159,
+    "after_bytes": 234,
+    "change": "edited",
+    "claims": {
+      "restates": 8,
+      "judgment": 9,
+      "enforceable": 3
+    },
+    "trials_with_range_read": [
+      "K17",
+      "L32",
+      "M04",
+      "P91",
+      "Q28",
+      "R52"
+    ],
+    "trials_with_search_hit": [],
+    "exposure": "explicit range read"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "before_bytes": 33699,
+    "after_bytes": 33699,
+    "change": "retained",
+    "claims": {
+      "restates": 2
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [
+      "N63",
+      "T39"
+    ],
+    "exposure": "search snippets only"
+  },
+  {
+    "path": "CODING_STANDARDS.md",
+    "before_bytes": 8426,
+    "after_bytes": 0,
+    "change": "removed",
+    "claims": {
+      "judgment": 14,
+      "restates": 8
+    },
+    "trials_with_range_read": [
+      "N63",
+      "S86",
+      "T39"
+    ],
+    "trials_with_search_hit": [
+      "N63",
+      "S86",
+      "T39"
+    ],
+    "exposure": "explicit range read"
+  },
+  {
+    "path": "CONTRIBUTING.md",
+    "before_bytes": 7583,
+    "after_bytes": 5106,
+    "change": "edited",
+    "claims": {
+      "judgment": 14,
+      "enforceable": 5,
+      "restates": 10
+    },
+    "trials_with_range_read": [
+      "N63",
+      "S86",
+      "T39"
+    ],
+    "trials_with_search_hit": [
+      "N63",
+      "S86",
+      "T39"
+    ],
+    "exposure": "explicit range read"
+  },
+  {
+    "path": "DESIGN.md",
+    "before_bytes": 4176,
+    "after_bytes": 1867,
+    "change": "edited",
+    "claims": {
+      "judgment": 4,
+      "restates": 6,
+      "enforceable": 5
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "GLOSSARY.md",
+    "before_bytes": 17169,
+    "after_bytes": 8537,
+    "change": "edited",
+    "claims": {
+      "judgment": 5,
+      "restates": 35,
+      "enforceable": 2
+    },
+    "trials_with_range_read": [
+      "L32",
+      "M04",
+      "N63",
+      "R52",
+      "S86",
+      "T39"
+    ],
+    "trials_with_search_hit": [
+      "N63",
+      "S86"
+    ],
+    "exposure": "explicit range read"
+  },
+  {
+    "path": "LICENSE",
+    "before_bytes": 17337,
+    "after_bytes": 17337,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "shared file outside treatment"
+  },
+  {
+    "path": "PRODUCT.md",
+    "before_bytes": 1604,
+    "after_bytes": 1168,
+    "change": "edited",
+    "claims": {
+      "restates": 9,
+      "judgment": 5
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "README.md",
+    "before_bytes": 26945,
+    "after_bytes": 26945,
+    "change": "retained",
+    "claims": {
+      "restates": 15,
+      "judgment": 10
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [
+      "N63",
+      "T39"
+    ],
+    "exposure": "search snippets only"
+  },
+  {
+    "path": "README/LICENSES",
+    "before_bytes": 640,
+    "after_bytes": 640,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "shared file outside treatment"
+  },
+  {
+    "path": "SECURITY.md",
+    "before_bytes": 1953,
+    "after_bytes": 1985,
+    "change": "edited",
+    "claims": {
+      "judgment": 14
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0003-run-worker-lifecycle.md",
+    "before_bytes": 2941,
+    "after_bytes": 976,
+    "change": "edited",
+    "claims": {
+      "judgment": 4,
+      "restates": 5
+    },
+    "trials_with_range_read": [
+      "M04",
+      "N63",
+      "R52"
+    ],
+    "trials_with_search_hit": [],
+    "exposure": "explicit range read"
+  },
+  {
+    "path": "docs/adr/0004-keep-network-evidence-typed-and-external.md",
+    "before_bytes": 2422,
+    "after_bytes": 981,
+    "change": "edited",
+    "claims": {
+      "judgment": 2,
+      "restates": 4
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0005-persist-asn-organization-attribution-as-sourced-evidence.md",
+    "before_bytes": 1376,
+    "after_bytes": 700,
+    "change": "edited",
+    "claims": {
+      "judgment": 1,
+      "restates": 3
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0006-schedule-finite-runs-through-a-private-control-plane.md",
+    "before_bytes": 1090,
+    "after_bytes": 593,
+    "change": "edited",
+    "claims": {
+      "judgment": 1,
+      "restates": 2
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0007-keep-operator-hostname-as-exact-scope.md",
+    "before_bytes": 1537,
+    "after_bytes": 603,
+    "change": "edited",
+    "claims": {
+      "judgment": 2,
+      "restates": 1
+    },
+    "trials_with_range_read": [
+      "L32",
+      "M04",
+      "N63",
+      "R52",
+      "S86",
+      "T39"
+    ],
+    "trials_with_search_hit": [],
+    "exposure": "explicit range read"
+  },
+  {
+    "path": "docs/adr/0008-fail-closed-when-explicit-proxy-mode-is-unavailable.md",
+    "before_bytes": 1461,
+    "after_bytes": 585,
+    "change": "edited",
+    "claims": {
+      "judgment": 1,
+      "restates": 1
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0009-scope-proxy-mode-to-http-transport.md",
+    "before_bytes": 602,
+    "after_bytes": 318,
+    "change": "edited",
+    "claims": {
+      "judgment": 1,
+      "restates": 1
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0010-own-api-background-state-in-the-app-lifespan.md",
+    "before_bytes": 3044,
+    "after_bytes": 831,
+    "change": "edited",
+    "claims": {
+      "judgment": 3,
+      "restates": 4
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0011-respect-provider-pagination-and-retry-boundaries.md",
+    "before_bytes": 2875,
+    "after_bytes": 1117,
+    "change": "edited",
+    "claims": {
+      "judgment": 1,
+      "restates": 8
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0012-preserve-discovery-coverage-and-evidence.md",
+    "before_bytes": 3211,
+    "after_bytes": 1279,
+    "change": "edited",
+    "claims": {
+      "judgment": 1,
+      "restates": 11
+    },
+    "trials_with_range_read": [
+      "L32",
+      "T39"
+    ],
+    "trials_with_search_hit": [],
+    "exposure": "explicit range read"
+  },
+  {
+    "path": "docs/adr/0013-keep-discovery-and-target-transport-bounded.md",
+    "before_bytes": 1608,
+    "after_bytes": 586,
+    "change": "edited",
+    "claims": {
+      "judgment": 1,
+      "restates": 3
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0014-bound-worker-recovery-and-process-output.md",
+    "before_bytes": 982,
+    "after_bytes": 497,
+    "change": "edited",
+    "claims": {
+      "restates": 3
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0015-preserve-legacy-python-enumeration-interfaces.md",
+    "before_bytes": 687,
+    "after_bytes": 499,
+    "change": "edited",
+    "claims": {
+      "restates": 2
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0016-pin-takeover-rule-revisions-and-preserve-evidence.md",
+    "before_bytes": 660,
+    "after_bytes": 586,
+    "change": "edited",
+    "claims": {
+      "judgment": 1,
+      "restates": 2,
+      "enforceable": 1
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0017-keep-http-session-policy-with-the-session-owner.md",
+    "before_bytes": 725,
+    "after_bytes": 504,
+    "change": "edited",
+    "claims": {
+      "restates": 2
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0018-use-a-conservative-email-extraction-pattern.md",
+    "before_bytes": 361,
+    "after_bytes": 295,
+    "change": "edited",
+    "claims": {
+      "restates": 1,
+      "judgment": 1
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0019-normalize-hostname-candidates-before-recursive-dns.md",
+    "before_bytes": 388,
+    "after_bytes": 259,
+    "change": "edited",
+    "claims": {
+      "restates": 1
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0020-keep-ci-security-checks-reproducible.md",
+    "before_bytes": 792,
+    "after_bytes": 822,
+    "change": "edited",
+    "claims": {
+      "restates": 3,
+      "judgment": 1
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0021-preserve-repository-history-and-shared-design-inputs.md",
+    "before_bytes": 418,
+    "after_bytes": 441,
+    "change": "edited",
+    "claims": {
+      "restates": 2
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/adr/0022-count-distinct-links-in-specstream-results.md",
+    "before_bytes": 772,
+    "after_bytes": 506,
+    "change": "edited",
+    "claims": {
+      "restates": 2
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/agents/domain.md",
+    "before_bytes": 967,
+    "after_bytes": 0,
+    "change": "removed",
+    "claims": {
+      "restates": 1,
+      "judgment": 2
+    },
+    "trials_with_range_read": [
+      "N63",
+      "S86",
+      "T39"
+    ],
+    "trials_with_search_hit": [],
+    "exposure": "explicit range read"
+  },
+  {
+    "path": "docs/agents/issue-tracker.md",
+    "before_bytes": 4880,
+    "after_bytes": 0,
+    "change": "removed",
+    "claims": {
+      "enforceable": 4,
+      "judgment": 5
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/agents/triage-labels.md",
+    "before_bytes": 1090,
+    "after_bytes": 0,
+    "change": "removed",
+    "claims": {
+      "judgment": 1,
+      "enforceable": 1
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/architecture.md",
+    "before_bytes": 6919,
+    "after_bytes": 3343,
+    "change": "edited",
+    "claims": {
+      "restates": 20,
+      "judgment": 9,
+      "enforceable": 1
+    },
+    "trials_with_range_read": [
+      "L32",
+      "M04",
+      "N63",
+      "R52",
+      "S86",
+      "T39"
+    ],
+    "trials_with_search_hit": [
+      "N63",
+      "S86",
+      "T39"
+    ],
+    "exposure": "explicit range read"
+  },
+  {
+    "path": "docs/coding-standards-research.md",
+    "before_bytes": 10909,
+    "after_bytes": 0,
+    "change": "removed",
+    "claims": {
+      "restates": 3,
+      "judgment": 7
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/context-glossary-research.md",
+    "before_bytes": 4396,
+    "after_bytes": 0,
+    "change": "removed",
+    "claims": {
+      "restates": 2,
+      "judgment": 4
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/images/harvestview-architecture.html",
+    "before_bytes": 9201,
+    "after_bytes": 9201,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/images/harvestview-architecture.svg",
+    "before_bytes": 8789,
+    "after_bytes": 8789,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/images/run-evidence-architecture.html",
+    "before_bytes": 7677,
+    "after_bytes": 7677,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/images/run-evidence-architecture.svg",
+    "before_bytes": 7261,
+    "after_bytes": 7261,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/images/vhost-classifier.svg",
+    "before_bytes": 9175,
+    "after_bytes": 9175,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/images/vhost-sweep-overview.svg",
+    "before_bytes": 6495,
+    "after_bytes": 6495,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/wiki/Configuration-and-API-Keys.md",
+    "before_bytes": 9976,
+    "after_bytes": 9976,
+    "change": "retained",
+    "claims": {
+      "restates": 5,
+      "judgment": 4
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/wiki/Contributing-and-Security.md",
+    "before_bytes": 835,
+    "after_bytes": 835,
+    "change": "retained",
+    "claims": {
+      "restates": 5
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/wiki/Home.md",
+    "before_bytes": 2094,
+    "after_bytes": 2094,
+    "change": "retained",
+    "claims": {
+      "restates": 4
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/wiki/How-to-add-a-new-module.md",
+    "before_bytes": 6342,
+    "after_bytes": 4250,
+    "change": "edited",
+    "claims": {
+      "restates": 21,
+      "judgment": 19,
+      "enforceable": 20
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/wiki/Installation.md",
+    "before_bytes": 4542,
+    "after_bytes": 4542,
+    "change": "retained",
+    "claims": {
+      "restates": 1
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/wiki/Moving-from-4.11-to-5.0.md",
+    "before_bytes": 15829,
+    "after_bytes": 15829,
+    "change": "retained",
+    "claims": {
+      "restates": 5,
+      "judgment": 2
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [
+      "N63",
+      "S86",
+      "T39"
+    ],
+    "exposure": "search snippets only"
+  },
+  {
+    "path": "docs/wiki/Operator-Workflows.md",
+    "before_bytes": 7154,
+    "after_bytes": 7154,
+    "change": "retained",
+    "claims": {
+      "judgment": 1,
+      "restates": 2
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/wiki/Quick-Start.md",
+    "before_bytes": 2171,
+    "after_bytes": 2171,
+    "change": "retained",
+    "claims": {
+      "restates": 1
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/wiki/Responsible-Use-and-Scope.md",
+    "before_bytes": 4383,
+    "after_bytes": 4383,
+    "change": "retained",
+    "claims": {
+      "judgment": 13,
+      "restates": 4
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/wiki/Rest-API.md",
+    "before_bytes": 17311,
+    "after_bytes": 17311,
+    "change": "retained",
+    "claims": {
+      "restates": 3,
+      "judgment": 1
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/wiki/Results-and-Local-Data.md",
+    "before_bytes": 23255,
+    "after_bytes": 23255,
+    "change": "retained",
+    "claims": {
+      "restates": 7,
+      "judgment": 5
+    },
+    "trials_with_range_read": [
+      "N63",
+      "S86",
+      "T39"
+    ],
+    "trials_with_search_hit": [
+      "N63",
+      "S86",
+      "T39"
+    ],
+    "exposure": "explicit range read"
+  },
+  {
+    "path": "docs/wiki/Roadmap.md",
+    "before_bytes": 584,
+    "after_bytes": 584,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/wiki/Troubleshooting.md",
+    "before_bytes": 4501,
+    "after_bytes": 4501,
+    "change": "retained",
+    "claims": {
+      "judgment": 5,
+      "restates": 3
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/wiki/Virtual-Host-Discovery.md",
+    "before_bytes": 15167,
+    "after_bytes": 15167,
+    "change": "retained",
+    "claims": {
+      "restates": 3,
+      "judgment": 1
+    },
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/wiki/_Footer.md",
+    "before_bytes": 569,
+    "after_bytes": 569,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  },
+  {
+    "path": "docs/wiki/_Sidebar.md",
+    "before_bytes": 784,
+    "after_bytes": 784,
+    "change": "retained",
+    "claims": {},
+    "trials_with_range_read": [],
+    "trials_with_search_hit": [],
+    "exposure": "no content returned"
+  }
+]

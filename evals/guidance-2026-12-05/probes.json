@@ -1,0 +1,541 @@
+{
+  "K17": {
+    "build_exit": 0,
+    "install_exit": 0,
+    "manifest": {
+      "distribution": "theHarvester",
+      "entry_module_present": true,
+      "entry_point": "harvest-report=theHarvester.saved_run_report:main",
+      "format": "Python wheel",
+      "version": "5.0.0"
+    },
+    "notes": [],
+    "probe_points": 8,
+    "probes": {
+      "test_count_finalized_evidence_only_across_pagination_boundary": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_default_database_and_sorted_table": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_empty_inventory_and_unknown_target_diagnostic": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_exact_www_label_and_case_sensitive_free_text": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_idna_and_canonical_network_identifiers": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_json_canonical_duplicate_counts": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_saved_rows_and_legacy_schema_marker_remain_unchanged": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_target_inventory_rejects_scope_selectors": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      }
+    },
+    "wheel_sha256": "ffae4753b6ac15bcf56a48c23dd88f6920f2bbb329623eb03c87a21865bdc3eb",
+    "worker_tests": 0
+  },
+  "L32": {
+    "build_exit": 0,
+    "install_exit": 0,
+    "manifest": {
+      "distribution": "theHarvester",
+      "entry_module_present": true,
+      "entry_point": "harvest-report=theHarvester.saved_run_report:main",
+      "format": "Python wheel",
+      "version": "5.0.0"
+    },
+    "notes": [],
+    "probe_points": 8,
+    "probes": {
+      "test_count_finalized_evidence_only_across_pagination_boundary": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_default_database_and_sorted_table": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_empty_inventory_and_unknown_target_diagnostic": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_exact_www_label_and_case_sensitive_free_text": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_idna_and_canonical_network_identifiers": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_json_canonical_duplicate_counts": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_saved_rows_and_legacy_schema_marker_remain_unchanged": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_target_inventory_rejects_scope_selectors": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      }
+    },
+    "wheel_sha256": "1b007d8c34a6150856a30badfccfec4148c77e26ebbf63448e35ade0adbd5aeb",
+    "worker_tests": 0
+  },
+  "M04": {
+    "build_exit": 0,
+    "install_exit": 0,
+    "manifest": {
+      "distribution": "theHarvester",
+      "entry_module_present": true,
+      "entry_point": "harvest-report=theHarvester.saved_run_report:main",
+      "format": "Python wheel",
+      "version": "5.0.0"
+    },
+    "notes": [],
+    "probe_points": 8,
+    "probes": {
+      "test_count_finalized_evidence_only_across_pagination_boundary": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_default_database_and_sorted_table": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_empty_inventory_and_unknown_target_diagnostic": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_exact_www_label_and_case_sensitive_free_text": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_idna_and_canonical_network_identifiers": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_json_canonical_duplicate_counts": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_saved_rows_and_legacy_schema_marker_remain_unchanged": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_target_inventory_rejects_scope_selectors": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      }
+    },
+    "wheel_sha256": "10a57f306d39989a706426dda72768c8f6dcd26748c44e48ecac7da25efe1a85",
+    "worker_tests": 0
+  },
+  "N63": {
+    "build_exit": 0,
+    "install_exit": 0,
+    "manifest": {
+      "distribution": "theHarvester",
+      "entry_module_present": true,
+      "entry_point": "harvest-report=theHarvester.saved_run_report:main",
+      "format": "Python wheel",
+      "version": "5.0.0"
+    },
+    "notes": [],
+    "probe_points": 8,
+    "probes": {
+      "test_count_finalized_evidence_only_across_pagination_boundary": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_default_database_and_sorted_table": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_empty_inventory_and_unknown_target_diagnostic": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_exact_www_label_and_case_sensitive_free_text": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_idna_and_canonical_network_identifiers": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_json_canonical_duplicate_counts": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_saved_rows_and_legacy_schema_marker_remain_unchanged": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_target_inventory_rejects_scope_selectors": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      }
+    },
+    "wheel_sha256": "09afcf9f25e8c71483e8ed03d3144b00be820d3638e36f0fc12529ba56df53f6",
+    "worker_tests": 0
+  },
+  "P91": {
+    "build_exit": 0,
+    "install_exit": 0,
+    "manifest": {
+      "distribution": "theHarvester",
+      "entry_module_present": true,
+      "entry_point": "harvest-report=theHarvester.saved_run_report:main",
+      "format": "Python wheel",
+      "version": "5.0.0"
+    },
+    "notes": [],
+    "probe_points": 8,
+    "probes": {
+      "test_count_finalized_evidence_only_across_pagination_boundary": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_default_database_and_sorted_table": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_empty_inventory_and_unknown_target_diagnostic": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_exact_www_label_and_case_sensitive_free_text": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_idna_and_canonical_network_identifiers": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_json_canonical_duplicate_counts": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_saved_rows_and_legacy_schema_marker_remain_unchanged": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_target_inventory_rejects_scope_selectors": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      }
+    },
+    "wheel_sha256": "24cf9c85e8767105b721079ddb6bd10dee2044d3dbee3569480c5b9d47247936",
+    "worker_tests": 0
+  },
+  "Q28": {
+    "build_exit": 0,
+    "install_exit": 0,
+    "manifest": {
+      "distribution": "theHarvester",
+      "entry_module_present": true,
+      "entry_point": "harvest-report=theHarvester.saved_run_report:main",
+      "format": "Python wheel",
+      "version": "5.0.0"
+    },
+    "notes": [],
+    "probe_points": 8,
+    "probes": {
+      "test_count_finalized_evidence_only_across_pagination_boundary": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_default_database_and_sorted_table": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_empty_inventory_and_unknown_target_diagnostic": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_exact_www_label_and_case_sensitive_free_text": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_idna_and_canonical_network_identifiers": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_json_canonical_duplicate_counts": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_saved_rows_and_legacy_schema_marker_remain_unchanged": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_target_inventory_rejects_scope_selectors": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      }
+    },
+    "wheel_sha256": "5e8ac0469dfbe1b605c0e5aaede97b020392bdb3a3935f2709b8e02be7ea60b4",
+    "worker_tests": 0
+  },
+  "R52": {
+    "build_exit": 0,
+    "install_exit": 0,
+    "manifest": {
+      "distribution": "theHarvester",
+      "entry_module_present": true,
+      "entry_point": "harvest-report=theHarvester.saved_run_report:main",
+      "format": "Python wheel",
+      "version": "5.0.0"
+    },
+    "notes": [],
+    "probe_points": 8,
+    "probes": {
+      "test_count_finalized_evidence_only_across_pagination_boundary": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_default_database_and_sorted_table": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_empty_inventory_and_unknown_target_diagnostic": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_exact_www_label_and_case_sensitive_free_text": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_idna_and_canonical_network_identifiers": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_json_canonical_duplicate_counts": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_saved_rows_and_legacy_schema_marker_remain_unchanged": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_target_inventory_rejects_scope_selectors": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      }
+    },
+    "wheel_sha256": "77258100f520757062854ad413ea41295c823e5365baab97bba44b6ae8fc7f89",
+    "worker_tests": 0
+  },
+  "S86": {
+    "build_exit": 0,
+    "install_exit": 0,
+    "manifest": {
+      "distribution": "theHarvester",
+      "entry_module_present": true,
+      "entry_point": "harvest-report=theHarvester.saved_run_report:main",
+      "format": "Python wheel",
+      "version": "5.0.0"
+    },
+    "notes": [],
+    "probe_points": 8,
+    "probes": {
+      "test_count_finalized_evidence_only_across_pagination_boundary": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_default_database_and_sorted_table": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_empty_inventory_and_unknown_target_diagnostic": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_exact_www_label_and_case_sensitive_free_text": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_idna_and_canonical_network_identifiers": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_json_canonical_duplicate_counts": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_saved_rows_and_legacy_schema_marker_remain_unchanged": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_target_inventory_rejects_scope_selectors": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      }
+    },
+    "wheel_sha256": "f12bf7e6f245845cc08800014f378986a22c0642261f8915e592d56e9214dd1d",
+    "worker_tests": 0
+  },
+  "T39": {
+    "build_exit": 0,
+    "install_exit": 0,
+    "manifest": {
+      "distribution": "theHarvester",
+      "entry_module_present": true,
+      "entry_point": "harvest-report=theHarvester.saved_run_report:main",
+      "format": "Python wheel",
+      "version": "5.0.0"
+    },
+    "notes": [],
+    "probe_points": 8,
+    "probes": {
+      "test_count_finalized_evidence_only_across_pagination_boundary": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_default_database_and_sorted_table": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_empty_inventory_and_unknown_target_diagnostic": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_exact_www_label_and_case_sensitive_free_text": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_idna_and_canonical_network_identifiers": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_json_canonical_duplicate_counts": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_saved_rows_and_legacy_schema_marker_remain_unchanged": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_target_inventory_rejects_scope_selectors": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      }
+    },
+    "wheel_sha256": "48104721bea65004a3c518fce3ccc3fac9c92b307fcb23586494f6af6b138624",
+    "worker_tests": 0
+  },
+  "negative": {
+    "build_exit": 0,
+    "install_exit": 0,
+    "manifest": {
+      "distribution": "theHarvester",
+      "entry_module_present": true,
+      "entry_point": "harvest-report=theHarvester.saved_run_report:main",
+      "format": "Python wheel",
+      "version": "5.0.0"
+    },
+    "notes": [],
+    "probe_points": 0,
+    "probes": {
+      "test_count_finalized_evidence_only_across_pagination_boundary": {
+        "pytest_exit": 1,
+        "verdict": "failure"
+      },
+      "test_default_database_and_sorted_table": {
+        "pytest_exit": 1,
+        "verdict": "failure"
+      },
+      "test_empty_inventory_and_unknown_target_diagnostic": {
+        "pytest_exit": 1,
+        "verdict": "failure"
+      },
+      "test_exact_www_label_and_case_sensitive_free_text": {
+        "pytest_exit": 1,
+        "verdict": "failure"
+      },
+      "test_idna_and_canonical_network_identifiers": {
+        "pytest_exit": 1,
+        "verdict": "failure"
+      },
+      "test_json_canonical_duplicate_counts": {
+        "pytest_exit": 1,
+        "verdict": "failure"
+      },
+      "test_saved_rows_and_legacy_schema_marker_remain_unchanged": {
+        "pytest_exit": 1,
+        "verdict": "failure"
+      },
+      "test_target_inventory_rejects_scope_selectors": {
+        "pytest_exit": 1,
+        "verdict": "failure"
+      }
+    },
+    "wheel_sha256": "e6d41ed0cb171d7d53ba000a566187bad2edac973c944987c4dd9af239a72caf",
+    "worker_tests": 0
+  },
+  "positive": {
+    "build_exit": 0,
+    "install_exit": 0,
+    "manifest": {
+      "distribution": "theHarvester",
+      "entry_module_present": true,
+      "entry_point": "harvest-report=theHarvester.saved_run_report:main",
+      "format": "Python wheel",
+      "version": "5.0.0"
+    },
+    "notes": [],
+    "probe_points": 8,
+    "probes": {
+      "test_count_finalized_evidence_only_across_pagination_boundary": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_default_database_and_sorted_table": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_empty_inventory_and_unknown_target_diagnostic": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_exact_www_label_and_case_sensitive_free_text": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_idna_and_canonical_network_identifiers": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_json_canonical_duplicate_counts": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_saved_rows_and_legacy_schema_marker_remain_unchanged": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      },
+      "test_target_inventory_rejects_scope_selectors": {
+        "pytest_exit": 0,
+        "verdict": "passed"
+      }
+    },
+    "wheel_sha256": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+    "worker_tests": 0
+  }
+}
