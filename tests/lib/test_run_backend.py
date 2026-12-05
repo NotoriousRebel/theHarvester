@@ -5,6 +5,7 @@ import inspect
 import json
 import os
 import sqlite3
+import stat
 import sys
 import time
 from datetime import UTC, datetime
@@ -15,44 +16,14 @@ import pytest
 from fastapi.testclient import TestClient
 
 from tests.runtime_helpers import runtime_with_process_factory, static_runtime
-
-
-class _FakeScreenshotBatch:
-    async def reachable_targets(self, targets: list[str]) -> list[tuple[str, str]]:
-        reachable: list[tuple[str, str]] = []
-        for subject in targets:
-            final_url, status = await self.visit(subject)
-            if status:
-                reachable.append((subject, final_url))
-        return reachable
-
-    async def capture_targets(self, targets, record) -> None:
-        async def capture(subject: str, final_url: str) -> tuple[str, str, Path]:
-            output_path = self.screenshot_path(subject)
-            return subject, await self.take_screenshot(final_url, output_path=output_path), output_path
-
-        tasks = [asyncio.create_task(capture(*target)) for target in targets]
-        try:
-            for task in asyncio.as_completed(tasks):
-                await record(*await task)
-        except asyncio.CancelledError:
-            for task in tasks:
-                task.cancel()
-            outcomes = await asyncio.gather(*tasks, return_exceptions=True)
-            for outcome in outcomes:
-                if isinstance(outcome, tuple):
-                    await record(*outcome)
-            raise
-        finally:
-            for task in tasks:
-                task.cancel()
-            await asyncio.gather(*tasks, return_exceptions=True)
+from tests.screenshot_helpers import FakeScreenshotBatch
 
 
 def test_run_paths_use_one_expanded_database_and_artifact_root(tmp_path, monkeypatch) -> None:
     from theHarvester.lib.api.run_store import RunStore
 
     monkeypatch.setenv('HOME', str(tmp_path))
+    monkeypatch.setenv('USERPROFILE', str(tmp_path))
     monkeypatch.setenv('THEHARVESTER_RUN_DB', '~/state/runs.sqlite')
     monkeypatch.delenv('THEHARVESTER_RUN_ARTIFACTS', raising=False)
 
@@ -65,10 +36,14 @@ def test_run_paths_use_one_expanded_database_and_artifact_root(tmp_path, monkeyp
 def test_run_store_does_not_change_caller_owned_directory_permissions(tmp_path) -> None:
     from theHarvester.lib.api.run_store import RunStore
 
-    tmp_path.chmod(0o755)
+    if os.name == 'posix':
+        tmp_path.chmod(0o755)
+        expected_mode = 0o755
+    else:
+        expected_mode = stat.S_IMODE(tmp_path.stat().st_mode)
     asyncio.run(RunStore(tmp_path / 'runs.sqlite').initialize())
 
-    assert os.stat(tmp_path).st_mode & 0o777 == 0o755
+    assert stat.S_IMODE(tmp_path.stat().st_mode) == expected_mode
 
 
 def test_run_history_is_bounded_without_loading_completed_evidence(tmp_path, monkeypatch) -> None:
@@ -336,7 +311,7 @@ def test_child_screenshot_run_persists_downloadable_artifact_metadata(tmp_path, 
     from theHarvester.lib.api.run_store import RunStore
     from theHarvester.lib.api.run_worker import _child_execute
 
-    class FakeScreenShotter(_FakeScreenshotBatch):
+    class FakeScreenShotter(FakeScreenshotBatch):
         slash = '/'
 
         def __init__(self, output: str) -> None:
@@ -391,7 +366,7 @@ def test_child_screenshot_cancellation_reuses_the_checkpointed_evidence(tmp_path
 
     first_captured = asyncio.Event()
 
-    class FakeScreenShotter(_FakeScreenshotBatch):
+    class FakeScreenShotter(FakeScreenshotBatch):
         slash = '/'
 
         def __init__(self, output: str) -> None:
@@ -573,8 +548,6 @@ def test_orphan_recovery_survives_unreadable_evidence_for_one_run(tmp_path, monk
         assert await store.claim_next() is not None
         assert await store.claim_next() is not None
 
-        # A result entry without a value passes shallow evidence validation but
-        # breaks evidence reconstruction with a KeyError.
         corrupt_dir = store.artifact_directory(corrupt['run_id'])
         ensure_private_directory(corrupt_dir)
         (corrupt_dir / 'evidence.json').write_text(
@@ -629,7 +602,6 @@ def test_orphan_recovery_storage_failure_keeps_run_recoverable(tmp_path, monkeyp
     monkeypatch.setenv('THEHARVESTER_RUN_ARTIFACTS', str(tmp_path / 'artifacts'))
 
     def locked_result_store(_cursor, statement, _parameters, _context) -> None:
-        # Fail at the SQLite driver so the store's own exception translation runs.
         if re.search(failing_statement, statement):
             raise sqlite3.OperationalError('database is locked')
 
@@ -1455,6 +1427,76 @@ def test_cancelling_execute_claimed_terminates_the_child_process(tmp_path, monke
                     await process.wait()
 
     asyncio.run(scenario())
+
+
+@pytest.mark.parametrize('terminal', ['completed', 'cancelled'])
+def test_late_failure_does_not_overwrite_a_terminal_run(tmp_path, terminal) -> None:
+    from theHarvester.lib.api.run_models import RunRequest
+    from theHarvester.lib.api.run_store import RunStore
+
+    async def scenario():
+        store = RunStore(tmp_path / 'runs.sqlite')
+        queued = await store.create(RunRequest(target='example.test', sources=['crtsh']))
+        await store.claim_next()
+        if terminal == 'cancelled':
+            await store.cancel(queued['run_id'])
+        await store.finish(queued['run_id'], None, 'finished log')
+        finished = await store.get(queued['run_id'])
+        await store.fail(queued['run_id'], 'Worker lost its execution lease', 'late log')
+        return finished, await store.get(queued['run_id'])
+
+    finished, run = asyncio.run(scenario())
+
+    assert finished is not None
+    assert finished['status'] == terminal
+    assert run is not None
+    assert run['status'] == terminal
+    assert run['error'] == finished['error']
+    assert run['completed_at'] == finished['completed_at']
+
+
+def test_cancellation_that_races_child_exit_records_the_reason(tmp_path, monkeypatch) -> None:
+    from theHarvester.lib.api import run_worker
+    from theHarvester.lib.api.run_models import RunRequest
+    from theHarvester.lib.api.run_store import RunStore
+
+    monkeypatch.setenv('THEHARVESTER_RUN_ARTIFACTS', str(tmp_path / 'artifacts'))
+
+    async def scenario():
+        store = RunStore(tmp_path / 'runs.sqlite')
+
+        async def exited_process(_run_id, _database, _artifact_dir):
+            process = await asyncio.create_subprocess_exec(
+                sys.executable,
+                '-c',
+                'pass',
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE,
+            )
+            await process.wait()
+            return process
+
+        poll = store.lifecycle.get
+
+        async def cancel_right_after_poll(run_id):
+            record = await poll(run_id)
+            if record is not None and record['status'] == 'running':
+                await store.cancel(run_id)
+            return record
+
+        worker = run_worker.RunWorker(process_factory=exited_process)
+        await store.create(RunRequest(target='example.test', sources=['crtsh']))
+        run = await store.claim_next()
+        assert run is not None
+        monkeypatch.setattr(store.lifecycle, 'get', cancel_right_after_poll)
+        await worker.execute_claimed(store, run)
+        return await store.get(run['run_id'])
+
+    detail = asyncio.run(scenario())
+
+    assert detail is not None
+    assert detail['status'] == 'cancelled'
+    assert detail['error'] == 'Cancelled by operator'
 
 
 def test_worker_fails_run_without_attaching_child_evidence_for_another_target(tmp_path, monkeypatch) -> None:

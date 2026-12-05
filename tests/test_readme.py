@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import tomllib
 from collections import Counter
 from pathlib import Path
 
@@ -32,6 +33,7 @@ SOURCE_PROVIDER_LINKS = {
     'criminalip': 'https://www.criminalip.io/',
     'crt-name': 'https://crt.name/',
     'crtsh': 'https://crt.sh/',
+    'darkeye': 'https://darkeye.io/',
     'dehashed': 'https://dehashed.com/',
     'dnsdb': 'https://docs.domaintools.com/api/dnsdb/',
     'dnsdumpster': 'https://dnsdumpster.com/',
@@ -54,19 +56,26 @@ SOURCE_PROVIDER_LINKS = {
     'mojeek': 'https://www.mojeek.com/services/search/web-search-api/',
     'netlas': 'https://netlas.io/',
     'onyphe': 'https://www.onyphe.io/',
+    'otilabs': 'https://oti-labs.com/domain-intelligence-api',
     'otx': 'https://otx.alienvault.com/',
+    'outcrawl': 'https://outcrawl.ai/',
     'pentesttools': 'https://pentest-tools.com/',
+    'profundis': 'https://docs.profundis.io/api/subdomain-enumeration/',
     'projectdiscovery': 'https://chaos.projectdiscovery.io/',
     'rapiddns': 'https://rapiddns.io/',
     'robtex': 'https://www.robtex.com/',
     'rocketreach': 'https://rocketreach.co/',
+    'scanmalware': 'https://scanmalware.com/',
+    'searchapi': 'https://www.searchapi.io/',
     'securityscorecard': 'https://securityscorecard.com/',
     'securityTrails': 'https://securitytrails.com/',
+    'serply': 'https://serply.io/',
     'sherlockeye': 'https://sherlockeye.io/',
     'shodan': 'https://www.shodan.io/',
     'shodanInternetDB': 'https://internetdb.shodan.io/',
     'shodanct': 'https://ctl.shodan.io/',
     'sourcegraph': 'https://sourcegraph.com/search',
+    'specstream': 'https://specstream.ai/',
     'subdomainapi': 'https://api.subdomain.app/',
     'subdomaincenter': 'https://www.subdomain.center/',
     'subdomainfinderc99': 'https://subdomainfinder.c99.nl/',
@@ -154,7 +163,7 @@ def test_readme_matches_declared_source_contracts() -> None:
 
     assert _source_matrix(readme).count('| Source | Returns | Activity | API key |') == 1
     assert 'Credentials |' not in _source_matrix(readme)
-    assert len(declared) == 60
+    assert len(declared) == 68
     assert len(documented) == len(declared)
     assert documented == declared
     source_links = _documented_source_links(readme)
@@ -221,7 +230,7 @@ def test_wiki_examples_use_copy_safe_operator_language() -> None:
 
 
 def test_readme_architecture_diagrams_are_local_and_accessible() -> None:
-    readme = Path('README.md').read_text()
+    readme = Path('README.md').read_text(encoding='utf-8')
     diagrams = (
         (
             'theHarvester discovery routes and enrichment',
@@ -238,9 +247,10 @@ def test_readme_architecture_diagrams_are_local_and_accessible() -> None:
     )
 
     for alt, svg, slug, expected_text in diagrams:
-        svg_text = svg.read_text()
-        source_text = svg.with_suffix('.html').read_text()
-        assert f'[![{alt}]({svg})]({svg})' in readme
+        svg_text = svg.read_text(encoding='utf-8')
+        source_text = svg.with_suffix('.html').read_text(encoding='utf-8')
+        svg_url = svg.as_posix()
+        assert f'[![{alt}]({svg_url})]({svg_url})' in readme
         assert 'role="img"' in svg_text
         assert f'<title id="{slug}-title">' in svg_text
         assert f'<desc id="{slug}-desc">' in svg_text
@@ -250,8 +260,8 @@ def test_readme_architecture_diagrams_are_local_and_accessible() -> None:
         assert all(text in svg_text for text in expected_text)
         assert svg_text.removeprefix('<?xml version="1.0" encoding="UTF-8"?>\n') in source_text
 
-    run_diagram = diagrams[0][1].read_text()
-    harvestview_diagram = diagrams[1][1].read_text()
+    run_diagram = diagrams[0][1].read_text(encoding='utf-8')
+    harvestview_diagram = diagrams[1][1].read_text(encoding='utf-8')
     assert all(activity in run_diagram for activity in ('P0', 'P1', 'P2'))
     assert 'COMPLETED · PARTIAL · FAILED' in run_diagram
     assert 'RATE-LIMITED · SKIPPED' in run_diagram
@@ -320,14 +330,14 @@ def test_wiki_diagrams_are_local_accessible_and_used_deliberately() -> None:
     )
 
     for page, alt, svg, slug, expected_text in diagrams:
-        svg_text = svg.read_text()
-        assert f'![{alt}]({raw_root}{svg})' in page.read_text()
+        svg_text = svg.read_text(encoding='utf-8')
+        assert f'![{alt}]({raw_root}{svg.as_posix()})' in page.read_text(encoding='utf-8')
         assert 'role="img"' in svg_text
         assert f'<title id="{slug}-title">' in svg_text
         assert f'<desc id="{slug}-desc">' in svg_text
         assert all(text in svg_text for text in expected_text)
 
-    assert '```mermaid' not in Path('docs/wiki/Virtual-Host-Discovery.md').read_text()
+    assert '```mermaid' not in Path('docs/wiki/Virtual-Host-Discovery.md').read_text(encoding='utf-8')
 
 
 def test_virtual_host_wiki_examples_match_the_structured_result_contract() -> None:
@@ -420,6 +430,15 @@ def test_operator_docs_recommend_jsonl_and_assume_uv_is_available() -> None:
     assert 'curl -LsSf https://astral.sh/uv/install.sh' not in readme
     assert 'curl -LsSf https://astral.sh/uv/install.sh' not in installation
     assert all('`report.jsonl`' in page and 'automation' in page for page in (quick_start, workflows))
+
+
+def test_installation_verifies_every_packaged_console_command() -> None:
+    scripts = tomllib.loads(Path('pyproject.toml').read_text(encoding='utf-8'))['project']['scripts']
+    installation = Path('docs/wiki/Installation.md').read_text(encoding='utf-8')
+
+    for command in scripts:
+        assert f'`{command}`' in installation
+        assert f'uv run {command} --help' in installation or f'uv run {command} -h' in installation
 
 
 def test_operator_docs_cover_portable_database_export() -> None:

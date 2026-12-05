@@ -4,7 +4,7 @@ import json
 import logging
 import sqlite3
 from collections import Counter
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, closing
 from datetime import date, timedelta
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
@@ -115,8 +115,6 @@ class ResultStoreUnavailableError(ResultStoreError):
     """The result store could not be reached; retrying later may succeed."""
 
 
-# Failures of the database itself (locks, I/O, lost connections) rather than of
-# the evidence being stored or loaded.
 _STORAGE_ACCESS_ERRORS = (OperationalError, InterfaceError, InternalError, DisconnectionError, PoolTimeoutError)
 
 
@@ -532,7 +530,7 @@ def _row_count(result: Any) -> int:
 
 
 def _finalize_portable_database(path: Path) -> None:
-    with sqlite3.connect(path) as connection:
+    with closing(sqlite3.connect(path)) as connection:
         connection.execute('PRAGMA wal_checkpoint(TRUNCATE)')
         connection.execute('PRAGMA journal_mode = DELETE')
         for statement in _PORTABLE_DATABASE_DROP_STATEMENTS:
@@ -693,7 +691,7 @@ class RunLifecycleStore:
         async with self._session() as session:
             await session.execute(
                 update(_RunRecordRow)
-                .where(_RunRecordRow.run_id == run_id)
+                .where(_RunRecordRow.run_id == run_id, _RunRecordRow.status.in_({'running', 'cancelling'}))
                 .values(
                     status=status,
                     completed_at=completed_at,

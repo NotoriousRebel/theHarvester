@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 import ssl
 import stat
 from concurrent.futures import ThreadPoolExecutor
@@ -29,7 +30,8 @@ from theHarvester.lib.source_catalog import SOURCE_SPECS, ActivityClass, resolve
 
 @pytest.fixture(autouse=True)
 def mock_environ(monkeypatch, tmp_path: Path):
-    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv('HOME', str(tmp_path))
+    monkeypatch.setenv('USERPROFILE', str(tmp_path))
 
 
 def test_email_capability_expands_to_email_sources() -> None:
@@ -48,8 +50,12 @@ def test_email_capability_expands_to_email_sources() -> None:
         "intelx",
         "leaklookup",
         "mojeek",
+        "outcrawl",
         "rocketreach",
+        "searchapi",
+        "serply",
         "sherlockeye",
+        "specstream",
         "tomba",
         "windvane",
         "yahoo",
@@ -81,11 +87,11 @@ def test_multiple_capabilities_form_a_union() -> None:
 
 
 def test_breach_capability_includes_every_matching_source() -> None:
-    assert resolve_sources('breaches') == ['haveibeenpwned', 'hibpverified', 'leaklookup']
+    assert resolve_sources('breaches') == ['darkeye', 'haveibeenpwned', 'hibpverified', 'leaklookup']
 
 
 def test_named_source_can_be_combined_with_a_capability() -> None:
-    assert resolve_sources('breaches,hibpverified') == ['haveibeenpwned', 'hibpverified', 'leaklookup']
+    assert resolve_sources('breaches,hibpverified') == ['darkeye', 'haveibeenpwned', 'hibpverified', 'leaklookup']
 
 
 def test_core_supported_engines_compatibility_uses_the_catalog() -> None:
@@ -160,30 +166,32 @@ def test_read_config_searches_config_dirs(
     assert f"Read {file.name} from {file}" in caplog.messages
 
 
-@pytest.mark.parametrize("name", ("api-keys", "proxies"))
-def test_read_config_copies_default_to_home(name: str, capsys):
+@pytest.mark.parametrize('name', ['api-keys', 'proxies'])
+def test_read_config_copies_default_to_home(name: str, capsys, tmp_path: Path):
     configure_logging(verbose=False)
-    file = Path(f"~/.theHarvester/{name}.yaml").expanduser()
+    file = tmp_path / '.theHarvester' / f'{name}.yaml'
     config_files = [d.expanduser() / file.name for d in CONFIG_DIRS]
     side_effect = mock_read_text({f: FileNotFoundError() for f in config_files})
 
     with mock.patch("pathlib.Path.read_text", autospec=True, side_effect=side_effect):
-        got = Core.api_keys() if name == "api-keys" else Core.proxy_list()
+        got = Core.api_keys() if name == 'api-keys' else Core.proxy_list()
 
-    default = yaml.safe_load((DATA_DIR / file.name).read_text())
+    default_text = (DATA_DIR / file.name).read_text(encoding='utf-8')
+    default = yaml.safe_load(default_text)
     expected = (
-        default["apikeys"]
-        if name == "api-keys"
+        default['apikeys']
+        if name == 'api-keys'
         else {
-            "http": [f"http://{h}" for h in default["http"]] if default.get("http") else [],
-            "socks5": [f"socks5://{h}" for h in default["socks5"]] if default.get("socks5") else [],
+            'http': [f'http://{h}' for h in default['http']] if default.get('http') else [],
+            'socks5': [f'socks5://{h}' for h in default['socks5']] if default.get('socks5') else [],
         }
     )
     assert got == expected
-    assert f"Created default {file.name} at {file}" in capsys.readouterr().out
-    assert file.exists()
-    assert stat.S_IMODE(file.parent.stat().st_mode) == 0o700
-    assert stat.S_IMODE(file.stat().st_mode) == 0o600
+    assert f'Created default {file.name} at {file}' in capsys.readouterr().out
+    assert file.read_text(encoding='utf-8') == default_text
+    if os.name == 'posix':
+        assert stat.S_IMODE(file.parent.stat().st_mode) == 0o700
+        assert stat.S_IMODE(file.stat().st_mode) == 0o600
 
 
 def test_read_config_concurrent_first_use_publishes_one_complete_file(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -210,9 +218,10 @@ def test_read_config_concurrent_first_use_publishes_one_complete_file(monkeypatc
     with ThreadPoolExecutor(max_workers=2) as executor:
         configs = list(executor.map(lambda _index: Core._read_config('api-keys.yaml'), range(2)))
 
-    assert configs == [(DATA_DIR / 'api-keys.yaml').read_text()] * 2
-    assert destination.read_text() == configs[0]
-    assert stat.S_IMODE(destination.stat().st_mode) == 0o600
+    assert configs == [(DATA_DIR / 'api-keys.yaml').read_text(encoding='utf-8')] * 2
+    assert destination.read_text(encoding='utf-8') == configs[0]
+    if os.name == 'posix':
+        assert stat.S_IMODE(destination.stat().st_mode) == 0o600
     assert list(destination.parent.glob(f'.{destination.name}.*')) == []
 
 
@@ -414,6 +423,53 @@ def test_routeviews_key_strips_configuration_whitespace(monkeypatch) -> None:
     monkeypatch.setattr(Core, 'api_keys', staticmethod(lambda: {'routeviews': {'key': '  routeviews-key  '}}))
 
     assert Core.routeviews_key() == 'routeviews-key'
+
+
+def _write_user_api_keys(contents: str) -> None:
+    config_dir = CONFIG_DIRS[0].expanduser()
+    config_dir.mkdir(mode=0o700, exist_ok=True)
+    (config_dir / 'api-keys.yaml').write_text(contents, encoding='utf-8')
+
+
+@pytest.mark.parametrize(
+    ('configured_provider', 'canonical_provider'),
+    [
+        ('GitHub', 'github'),
+        ('Github', 'github'),
+        ('GITHUB', 'github'),
+        ('securitytrails', 'securityTrails'),
+        ('pentesttools', 'pentestTools'),
+    ],
+)
+def test_api_keys_match_provider_names_case_insensitively(configured_provider: str, canonical_provider: str) -> None:
+    _write_user_api_keys(f'apikeys:\n  {configured_provider}:\n    key: configured-key\n')
+
+    assert Core.api_keys() == {canonical_provider: {'key': 'configured-key'}}
+
+
+@pytest.mark.parametrize(
+    'contents',
+    [
+        'apikeys:\n  github:\n    key: exact-key\n  GitHub:\n    key: variant-key\n',
+        'apikeys:\n  GitHub:\n    key: variant-key\n  github:\n    key: exact-key\n',
+    ],
+)
+def test_api_keys_prefer_the_exact_provider_name_over_a_case_variant(contents: str) -> None:
+    _write_user_api_keys(contents)
+
+    assert Core.api_keys() == {'github': {'key': 'exact-key'}}
+
+
+def test_api_keys_return_an_empty_provider_section_unchanged() -> None:
+    _write_user_api_keys('apikeys:\n')
+
+    assert Core.api_keys() is None
+
+
+def test_api_keys_keep_unknown_provider_names_as_written() -> None:
+    _write_user_api_keys('apikeys:\n  CustomProvider:\n    key: custom-key\n  123:\n    key: numeric-key\n')
+
+    assert Core.api_keys() == {'CustomProvider': {'key': 'custom-key'}, 123: {'key': 'numeric-key'}}
 
 
 @pytest.mark.asyncio
@@ -1317,6 +1373,32 @@ async def test_fetch_all_propagates_metadata_opt_in(monkeypatch) -> None:
 
     assert seen == [True, True]
     assert [result.status for result in results] == [429, 429]
+
+
+@pytest.mark.asyncio
+async def test_fetch_one_requests_metadata_and_forwards_only_given_options(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[tuple[list[str], dict[str, Any]]] = []
+    response = FetcherResponse(body={'ok': True}, status=200, headers={})
+
+    async def fake_fetch_all(urls: list[str], **kwargs: Any) -> list[object]:
+        calls.append((urls, kwargs))
+        return [response]
+
+    monkeypatch.setattr(AsyncFetcher, 'fetch_all', fake_fetch_all)
+
+    assert await AsyncFetcher.fetch_one('https://one.example', json=True, proxy=True) is response
+    assert calls == [(['https://one.example'], {'include_metadata': True, 'json': True, 'proxy': True})]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('responses', [[], [None], ['body-without-metadata']])
+async def test_fetch_one_returns_none_without_a_response(monkeypatch: pytest.MonkeyPatch, responses: list[object]) -> None:
+    async def fake_fetch_all(_urls: list[str], **_kwargs: Any) -> list[object]:
+        return responses
+
+    monkeypatch.setattr(AsyncFetcher, 'fetch_all', fake_fetch_all)
+
+    assert await AsyncFetcher.fetch_one('https://one.example') is None
 
 
 @pytest.mark.asyncio

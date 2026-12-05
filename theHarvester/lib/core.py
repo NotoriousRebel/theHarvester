@@ -12,7 +12,7 @@ import tempfile
 from contextvars import ContextVar
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, ClassVar, Literal
+from typing import TYPE_CHECKING, Any, ClassVar, Literal, TypedDict, Unpack
 
 import aiohttp
 import certifi
@@ -47,6 +47,14 @@ StreamFraming = Literal['ndjson', 'sse']
 _SELECTED_PROXY: ContextVar[tuple[str, str] | None] = ContextVar('selected_proxy', default=None)
 
 
+def _read_config_text(path: Path) -> str:
+    try:
+        return path.read_text(encoding='utf-8')
+    except UnicodeDecodeError:
+        # Preserve configuration saved in the system's local encoding.
+        return path.read_text(encoding='locale')
+
+
 @dataclass
 class _ProxyTransportState:
     failed: bool = False
@@ -76,6 +84,16 @@ class ResponseStreamError(Exception):
         self.status = status
         self.headers = headers or {}
         super().__init__(reason)
+
+
+class FetchOneOptions(TypedDict, total=False):
+    """Keyword options ``AsyncFetcher.fetch_one`` forwards to ``fetch_all``."""
+
+    headers: dict[str, str] | None
+    params: Sized
+    json: bool
+    proxy: str | bool | None
+    session: aiohttp.ClientSession | None
 
 
 @dataclass(frozen=True)
@@ -204,6 +222,7 @@ class Core:
         'builtwith': ('key',),
         'censys': ('token',),
         'criminalip': ('key',),
+        'darkeye': ('haveibeenransom_key', 'breachhouse_key'),
         'dehashed': ('key',),
         'dnsdb': ('key',),
         'dnsdumpster': ('key',),
@@ -222,14 +241,20 @@ class Core:
         'mojeek': ('key',),
         'netlas': ('key',),
         'onyphe': ('key',),
+        'otilabs': ('key',),
+        'outcrawl': ('key',),
         'pentestTools': ('key',),
+        'profundis': ('key',),
         'projectDiscovery': ('key',),
         'rocketreach': ('key',),
         'routeviews': ('key',),
+        'searchapi': ('key',),
         'securityscorecard': ('key',),
         'securityTrails': ('key',),
+        'serply': ('key',),
         'sherlockeye': ('key',),
         'shodan': ('key',),
+        'specstream': ('key',),
         'tomba': ('key', 'secret'),
         'virustotal': ('key',),
         'whoisxml': ('key',),
@@ -239,17 +264,15 @@ class Core:
 
     @staticmethod
     def _read_config(filename: str) -> str:
-        # Return the first we find
         for path in CONFIG_DIRS:
             with contextlib.suppress(FileNotFoundError):
                 file = path.expanduser() / filename
-                config = file.read_text()
+                config = _read_config_text(file)
                 if not Core.quiet:
                     logger.info(f'Read {filename} from {file}')
                 return config
 
-        # Fallback to creating default in the user's home dir
-        default = (DATA_DIR / filename).read_text()
+        default = (DATA_DIR / filename).read_text(encoding='utf-8')
         dest = CONFIG_DIRS[0].expanduser() / filename
         dest.parent.mkdir(mode=0o700, exist_ok=True)
         temporary_file = tempfile.NamedTemporaryFile(
@@ -269,7 +292,7 @@ class Core:
             try:
                 os.link(temporary_path, dest)
             except FileExistsError:
-                config = dest.read_text()
+                config = _read_config_text(dest)
                 if not Core.quiet:
                     logger.info(f'Read {filename} from {dest}')
                 return config
@@ -281,11 +304,32 @@ class Core:
     @staticmethod
     def api_keys() -> dict:
         keys = yaml.safe_load(Core._read_config('api-keys.yaml'))
-        return keys['apikeys']
+        return Core._with_canonical_provider_names(keys['apikeys'])
+
+    @staticmethod
+    def _with_canonical_provider_names(configured: dict) -> dict:
+        if not isinstance(configured, dict):
+            return configured
+        canonical_names = {provider.casefold(): provider for provider in Core._API_KEY_FIELDS}
+        normalized: dict = {}
+        for provider, values in configured.items():
+            canonical = canonical_names.get(provider.casefold(), provider) if isinstance(provider, str) else provider
+            if canonical not in normalized or provider == canonical:
+                normalized[canonical] = values
+        return normalized
+
+    _ANY_API_KEY_FIELD: ClassVar[frozenset[str]] = frozenset({'darkeye'})
 
     @staticmethod
     def api_key_fields() -> dict[str, tuple[str, ...]]:
         return dict(Core._API_KEY_FIELDS)
+
+    @staticmethod
+    def api_key_ready(provider: str, values: object) -> bool:
+        if not isinstance(values, dict):
+            return False
+        configured = [isinstance(values.get(field), str) and values[field].strip() for field in Core._API_KEY_FIELDS[provider]]
+        return any(configured) if provider in Core._ANY_API_KEY_FIELD else all(configured)
 
     @staticmethod
     def _api_key_value(provider: str) -> Any:
@@ -318,6 +362,11 @@ class Core:
     @staticmethod
     def criminalip_key() -> str:
         return Core._api_key_value('criminalip')
+
+    @staticmethod
+    def darkeye_keys() -> tuple[object, object]:
+        credentials = Core.api_keys().get('darkeye', {})
+        return credentials.get('haveibeenransom_key'), credentials.get('breachhouse_key')
 
     @staticmethod
     def dehashed_key() -> str:
@@ -392,8 +441,20 @@ class Core:
         return Core._api_key_value('onyphe')
 
     @staticmethod
+    def otilabs_key() -> str:
+        return Core._api_key_value('otilabs')
+
+    @staticmethod
     def pentest_tools_key() -> str:
         return Core._api_key_value('pentestTools')
+
+    @staticmethod
+    def profundis_key() -> str:
+        return Core._api_key_value('profundis')
+
+    @staticmethod
+    def profundis_max_credits() -> Any:
+        return Core.api_keys()['profundis'].get('max_credits', 10)
 
     @staticmethod
     def projectdiscovery_key() -> str:
@@ -407,6 +468,10 @@ class Core:
     def routeviews_key() -> str | None:
         value = Core.api_keys().get('routeviews', {}).get('key')
         return value.strip() if isinstance(value, str) and value.strip() else None
+
+    @staticmethod
+    def searchapi_key() -> str:
+        return Core._api_key_value('searchapi')
 
     @staticmethod
     def securityscorecard_key() -> str:
@@ -787,12 +852,9 @@ class AsyncFetcher:
     ) -> aiohttp.BaseConnector:
         """Create an aiohttp connector for the selected proxy type."""
         if proxy_url and proxy_type == 'socks5':
-            # Create SOCKS5 proxy connector using aiohttp-socks
-            # ProxyConnector.from_url can handle socks5://host:port URLs
             connector = ProxyConnector.from_url(proxy_url, ssl=ssl_context)
             return connector
         else:
-            # Use default TCP connector for HTTP proxies or no proxy
             return aiohttp.TCPConnector(
                 ssl=ssl_context if ssl_context is not None else ssl.create_default_context(cafile=certifi.where())
             )
@@ -814,8 +876,6 @@ class AsyncFetcher:
     ) -> Any:
         caller_headers = headers
         headers = cls._default_headers(headers)
-        # By default, timeout is 5 minutes, changed to 12-minutes
-        # results are well worth the wait
         try:
             if session is None:
                 async with cls.open_session(headers=headers, proxy=proxy, request_timeout=720) as owned_session:
@@ -879,16 +939,12 @@ class AsyncFetcher:
             elif isinstance(verify, bool):
                 ssl_arg = verify
             else:
-                # A borrowed session already owns its TLS policy; defer to the
-                # session connector instead of rebuilding a context per request.
                 ssl_arg = None
             proxy_url, proxy_type = cls._resolve_proxy(proxy)
             client_timeout = cls._request_timeout(request_timeout)
             req_headers = cls._default_headers(headers)
 
-            # Decide whether we need to manage the session
             if owns_session:
-                # Create connector based on proxy type
                 session = (
                     await cls._build_session(req_headers, client_timeout, proxy_url, proxy_type, ssl_arg)
                     if proxy_url
@@ -900,7 +956,6 @@ class AsyncFetcher:
                 request_kwargs: dict[str, Any] = {}
                 if ssl_arg is not None:
                     request_kwargs['ssl'] = ssl_arg
-                # For HTTP proxies, pass the proxy parameter; for SOCKS5, the connector handles it
                 if proxy_url and proxy_type == 'http':
                     request_kwargs['proxy'] = proxy_url
                 if follow_redirects is not None:
@@ -927,11 +982,13 @@ class AsyncFetcher:
 
     @classmethod
     @contextlib.asynccontextmanager
-    async def _open_get_response(
+    async def _open_response(
         cls,
         url: str,
         *,
         session: aiohttp.ClientSession | None = None,
+        method: Literal['GET', 'POST'] = 'GET',
+        json_body: dict[str, Any] | None = None,
         params: Sized = '',
         proxy: str | bool | None = '',
         headers: dict[str, str] | None = None,
@@ -963,11 +1020,13 @@ class AsyncFetcher:
                 request_kwargs['headers'] = cls._default_headers(headers)
             if proxy_url and proxy_type == 'http':
                 request_kwargs['proxy'] = proxy_url
+            if json_body is not None:
+                request_kwargs['json'] = json_body
             if params != '':
                 request_kwargs['params'] = params
             async with contextlib.AsyncExitStack() as stack:
                 try:
-                    response = await stack.enter_async_context(session.request('GET', url, **request_kwargs))
+                    response = await stack.enter_async_context(session.request(method, url, **request_kwargs))
                 except (aiohttp.ClientError, TimeoutError, OSError, ssl.SSLError, ValueError) as error:
                     _mark_proxy_transport_failed()
                     raise ResponseStreamError('transport-error') from error
@@ -988,7 +1047,7 @@ class AsyncFetcher:
         request_timeout: int | None = 60,
     ) -> FetcherResponse:
         """Fetch one bounded JSON response without following redirects."""
-        async with cls._open_get_response(
+        async with cls._open_response(
             url,
             session=session,
             params=params,
@@ -1042,7 +1101,7 @@ class AsyncFetcher:
         """Fetch one bounded text response while preserving status and headers."""
         if isinstance(response_byte_limit, bool) or not isinstance(response_byte_limit, int) or response_byte_limit <= 0:
             raise ValueError('response byte limit must be greater than zero')
-        async with cls._open_get_response(
+        async with cls._open_response(
             url,
             session=session,
             proxy=proxy,
@@ -1078,6 +1137,8 @@ class AsyncFetcher:
         url: str,
         *,
         framing: StreamFraming,
+        method: Literal['GET', 'POST'] = 'GET',
+        json_body: dict[str, Any] | None = None,
         params: Sized = '',
         proxy: str | bool | None = '',
         headers: dict[str, str] | None = None,
@@ -1092,8 +1153,10 @@ class AsyncFetcher:
         """
         if framing not in {'ndjson', 'sse'}:
             raise ValueError(f'unsupported stream framing: {framing}')
-        async with cls._open_get_response(
+        async with cls._open_response(
             url,
+            method=method,
+            json_body=json_body,
             params=params,
             proxy=proxy,
             headers=headers,
@@ -1106,6 +1169,17 @@ class AsyncFetcher:
                 _content=response.content,
                 _framing=framing,
             )
+
+    @classmethod
+    async def fetch_one(cls, url: str, **options: Unpack[FetchOneOptions]) -> FetcherResponse | None:
+        """Fetch one URL with response metadata, or ``None`` when no response arrived.
+
+        Only the options a caller passes are forwarded, so ``fetch_all`` keeps
+        its own defaults, session timeout, and proxy handling.
+        """
+        responses = await cls.fetch_all([url], include_metadata=True, **options)
+        response = responses[0] if responses else None
+        return response if isinstance(response, FetcherResponse) else None
 
     @classmethod
     async def fetch_all(
@@ -1137,7 +1211,6 @@ class AsyncFetcher:
                     ]
                 )
             )
-        # By default, timeout is 5 minutes; 60 seconds should suffice
         async with cls.open_session(headers=headers, proxy=proxy, request_timeout=60) as owned_session:
             return list(
                 await asyncio.gather(

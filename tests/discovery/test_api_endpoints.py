@@ -1,7 +1,6 @@
 import asyncio
 import json
 import ssl
-import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -36,35 +35,6 @@ class FakeSession:
         if self.error:
             raise self.error
         return FakeResponse()
-
-
-@pytest.fixture(scope='module')
-def api_tls_cert_chain(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
-    tls_directory = tmp_path_factory.mktemp('api-endpoint-tls')
-    certificate = tls_directory / 'certificate.pem'
-    private_key = tls_directory / 'private-key.pem'
-    subprocess.run(
-        [
-            'openssl',
-            'req',
-            '-x509',
-            '-newkey',
-            'rsa:2048',
-            '-nodes',
-            '-sha256',
-            '-days',
-            '1',
-            '-subj',
-            '/CN=127.0.0.1',
-            '-keyout',
-            str(private_key),
-            '-out',
-            str(certificate),
-        ],
-        check=True,
-        capture_output=True,
-    )
-    return certificate, private_key
 
 
 def test_process_response_extracts_only_string_json_parameter_names(monkeypatch):
@@ -214,7 +184,7 @@ async def test_api_endpoint_scan_bounds_active_and_pending_work_and_preserves_or
 
     expected_urls = [f'https://example.com{path}' for path in paths]
     assert [result['url'] for result in search.get_detailed_results()] == expected_urls
-    assert search.request_count == len(paths) + 1  # schema detection plus every endpoint
+    assert search.request_count == len(paths) + 1
     assert peak_active == 3
     assert peak_pending <= 3
     assert not any(task.get_name().startswith('api-endpoint-worker-') for task in asyncio.all_tasks())
@@ -327,11 +297,8 @@ async def test_api_endpoint_scan_closes_connector_when_session_construction_fail
 @pytest.mark.asyncio
 async def test_api_endpoint_scan_reuses_one_real_https_connection(
     monkeypatch: pytest.MonkeyPatch,
-    api_tls_cert_chain: tuple[Path, Path],
+    tls_server_context: ssl.SSLContext,
 ) -> None:
-    certificate, private_key = api_tls_cert_chain
-    server_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-    server_context.load_cert_chain(certificate, private_key)
     accepted_connections = 0
     requested_paths: list[str] = []
 
@@ -351,7 +318,7 @@ async def test_api_endpoint_scan_reuses_one_real_https_connection(
             writer.close()
             await writer.wait_closed()
 
-    server = await asyncio.start_server(handle, '127.0.0.1', 0, ssl=server_context)
+    server = await asyncio.start_server(handle, '127.0.0.1', 0, ssl=tls_server_context)
     port = server.sockets[0].getsockname()[1]
     search = api_endpoints.SearchApiEndpoints(
         f'127.0.0.1:{port}',
@@ -379,11 +346,8 @@ async def test_api_endpoint_scan_reuses_one_real_https_connection(
 @pytest.mark.asyncio
 async def test_api_endpoint_scan_does_not_report_missing_paths_as_found(
     monkeypatch: pytest.MonkeyPatch,
-    api_tls_cert_chain: tuple[Path, Path],
+    tls_server_context: ssl.SSLContext,
 ) -> None:
-    certificate, private_key = api_tls_cert_chain
-    server_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-    server_context.load_cert_chain(certificate, private_key)
     requests: list[tuple[str, str]] = []
 
     async def handle(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
@@ -395,7 +359,6 @@ async def test_api_endpoint_scan_does_not_report_missing_paths_as_found(
                     break
                 method, path, _ = request.decode().split(' ', 2)
                 requests.append((method, path))
-                # Like many CORS-enabled servers, OPTIONS succeeds for any path.
                 if method == 'OPTIONS':
                     status = b'204 No Content'
                 elif path.startswith('/retired'):
@@ -416,7 +379,7 @@ async def test_api_endpoint_scan_does_not_report_missing_paths_as_found(
             writer.close()
             await writer.wait_closed()
 
-    server = await asyncio.start_server(handle, '127.0.0.1', 0, ssl=server_context)
+    server = await asyncio.start_server(handle, '127.0.0.1', 0, ssl=tls_server_context)
     port = server.sockets[0].getsockname()[1]
     search = api_endpoints.SearchApiEndpoints(
         f'127.0.0.1:{port}',
@@ -435,9 +398,7 @@ async def test_api_endpoint_scan_does_not_report_missing_paths_as_found(
     assert search.get_found_endpoints() == {}
     assert search.get_interesting_endpoints() == {}
     assert search.get_results_summary()['found_endpoints'] == 0
-    # A missing path is not probed again with HEAD or OPTIONS.
     assert {method for method, _path in requests} == {'GET'}
-    # The probes still count as checked and their statuses stay visible.
     assert len(search.get_endpoints()) == 3
     assert search.get_status_codes() == {404, 410}
 
@@ -471,18 +432,26 @@ async def test_api_endpoint_scan_stops_at_the_total_request_budget(monkeypatch) 
 
 @pytest.mark.asyncio
 async def test_api_endpoint_scan_retains_completed_results_at_the_runtime_budget(monkeypatch) -> None:
+    runtime_seconds = 60
     search = api_endpoints.SearchApiEndpoints(
         'example.com',
         concurrency=1,
         exact_paths=True,
-        runtime_seconds=0.01,
+        runtime_seconds=runtime_seconds,
     )
+    loop = asyncio.get_running_loop()
+    loop_time = loop.time
+    clock_offset = 0
+    monkeypatch.setattr(loop, 'time', lambda: loop_time() + clock_offset)
     never = asyncio.Event()
     monkeypatch.setattr(search, '_load_wordlist', lambda: ['/done', '/slow'])
     monkeypatch.setattr(search, '_detect_schema', lambda _path='': asyncio.sleep(0, result='https'))
 
     async def fetch(session=None, url: str = '', **_kwargs) -> FetcherResponse:
+        nonlocal clock_offset
         if url.endswith('/slow'):
+            # Expire the real asyncio deadline after the completed result has been recorded.
+            clock_offset = runtime_seconds
             await never.wait()
         return FetcherResponse(body='{}', status=200, headers={})
 
