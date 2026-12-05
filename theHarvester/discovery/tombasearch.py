@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 
 from theHarvester.discovery.constants import MissingKey
 from theHarvester.discovery.provider_response import provider_http_error
-from theHarvester.lib.core import AsyncFetcher, Core, FetcherResponse
+from theHarvester.lib.core import AsyncFetcher, Core
 from theHarvester.lib.hostnames import normalize_scoped_hostname
 from theHarvester.lib.source_execution import SourceExecutionReport
 
@@ -27,14 +27,12 @@ class SearchTomba:
         self.emails: list = []
 
     async def _fetch_json(self, url: str, headers: dict[str, str], session) -> dict | SourceExecutionReport:
-        response = await AsyncFetcher.fetch_all(
-            [url],
+        metadata = await AsyncFetcher.fetch_one(
+            url,
             headers=headers,
             session=session,
             json=True,
-            include_metadata=True,
         )
-        metadata = response[0] if response and isinstance(response[0], FetcherResponse) else None
         if metadata is None:
             logger.info('Tomba request failed without a response')
             return SourceExecutionReport('failed', 'transport-error')
@@ -47,7 +45,6 @@ class SearchTomba:
         return metadata.body
 
     async def do_search(self, session) -> SourceExecutionReport | None:
-        # First determine if a user account is not a free account, this call is free
         headers = {
             'User-Agent': Core.get_user_agent(),
             'X-Tomba-Key': self.key[0],
@@ -58,7 +55,6 @@ class SearchTomba:
         if isinstance(response, SourceExecutionReport):
             return response
         is_free = 'name' in response['data']['pricing'].keys() and response['data']['pricing']['name'].lower() == 'free'
-        # Extract the total number of requests that are available for an account
 
         total_requests_avail = (
             response['data']['requests']['domains']['available'] - response['data']['requests']['domains']['used']
@@ -115,23 +111,20 @@ class SearchTomba:
             return None
         candidate = value.strip()
         try:
-            # A network-path prefix lets urlsplit find the host in scheme-less values.
             hostname = urlsplit(candidate if '://' in candidate else f'//{candidate}').hostname or ''
         except ValueError:
             return None
         return normalize_scoped_hostname(hostname, self.word)
 
     async def parse_resp(self, json_resp: dict) -> tuple[list[str], list[str]]:
-        emails = list(sorted({email['email'] for email in json_resp['data']['emails']}))
-        domains = list(
-            sorted(
-                {
-                    source_domain
-                    for email in json_resp['data']['emails']
-                    for source in email['sources']
-                    if (source_domain := self._scoped_source_website(source['website_url'])) is not None
-                }
-            )
+        emails = sorted({email['email'] for email in json_resp['data']['emails']})
+        domains = sorted(
+            {
+                source_domain
+                for email in json_resp['data']['emails']
+                for source in email['sources']
+                if (source_domain := self._scoped_source_website(source['website_url'])) is not None
+            }
         )
         return emails, domains
 
@@ -139,7 +132,7 @@ class SearchTomba:
         self.proxy = proxy
         try:
             async with AsyncFetcher.open_session(proxy=self.proxy, request_timeout=60) as session:
-                return await self.do_search(session)  # Only need to do it once.
+                return await self.do_search(session)
         except AttributeError, KeyError, TypeError:
             logger.info('Tomba returned malformed data')
             return SourceExecutionReport('failed', 'invalid-response')

@@ -27,7 +27,6 @@ class SearchGitlab:
 
     @staticmethod
     def _safe_parse_json(payload: object) -> dict | list:
-        # If already decoded, return it; if string, try parse; else return {}
         if isinstance(payload, (dict, list)):
             return payload
         if isinstance(payload, str):
@@ -87,14 +86,12 @@ class SearchGitlab:
         per_page: int,
     ) -> tuple[list[object], str | None, SourceExecutionReport | None]:
         url = f'{self.hostname}/api/v4/{endpoint}?search={term}&per_page={per_page}&page={page}'
-        response = await AsyncFetcher.fetch_all(
-            [url],
+        payload = await AsyncFetcher.fetch_one(
+            url,
             headers={'User-agent': Core.get_user_agent()},
             session=session,
             json=True,
-            include_metadata=True,
         )
-        payload = response[0] if response else None
         if not isinstance(payload, FetcherResponse):
             return [], None, SourceExecutionReport('failed', 'transport-error')
         if error := provider_http_error(payload):
@@ -159,7 +156,6 @@ class SearchGitlab:
                                     )
                                     project_is_relevant = self._add_text_evidence(readme_text) or project_is_relevant
                             except Exception as error:
-                                # README might not exist or be accessible.
                                 logger.info('GitLab README fetch failed: %s', type(error).__name__)
 
                         if project_is_relevant and isinstance(web_url, str) and web_url.strip():

@@ -14,7 +14,6 @@ class Parser:
             .replace('<b>', '')
             .replace('</b>', '')
             .replace('</em>', '')
-            .replace('%3a', '')
             .replace('<strong>', '')
             .replace('</strong>', '')
             .replace('<wbr>', '')
@@ -28,6 +27,7 @@ class Parser:
             '=',
             ';',
             '&',
+            '%3a',
             '%3A',
             '%3D',
             '%3C',
@@ -40,8 +40,6 @@ class Parser:
 
     async def emails(self):
         await self.generic_clean()
-        # Local part is required, charset is flexible.
-        # https://tools.ietf.org/html/rfc6531 (removed * and () as they provide FP mostly)
         candidates = re.findall(r"[a-zA-Z0-9.\-_+#~!$&']+@[a-zA-Z0-9.-]+", self.results)
         emails: set[str] = set()
         for candidate in candidates:

@@ -100,8 +100,10 @@ The same `-f report` command creates `report.json` and `report.xml` compatibilit
 ## JSON and XML compatibility reports
 
 - **JSON** is one object and contains the broader result set. `cmd`, `hosts`, and `shodan` are always present; other fields appear when non-empty.
-- **XML** contains the command, emails, hosts, and virtual hosts. Use JSON for other result types.
+- **XML** contains the command, emails, hosts, virtual hosts, and Shodan host and service evidence (`<shodan>` elements). Use JSON or canonical JSONL for other result types.
 - JSON and XML reports do not record which source found each item.
+
+When Shodan evidence is available, XML reports include `<shodan>` elements containing `<host>`, and when present, `<asn>`, `<organization>`, `<isp>`, subordinate `<hostname>` elements, and `<service>` entries with `<port>`, `<transport>`, and optional `<product>` and `<version>`. This projection intentionally exposes a compact subset of the full service payload; use JSONL or API run details for complete Shodan banner evidence.
 
 When virtual host discovery runs, JSON's `vhosts` array and XML's `<vhost>` entries contain confirmed hostnames only. They do not include endpoint or baseline evidence; use JSONL or API run details for that structured data.
 
@@ -121,7 +123,7 @@ The database persists across runs. Account for it in engagement cleanup and rete
 
 Completed CLI executions store one normalized terminal record keyed by run UUID. API executions use the same database by default and may override its path with `THEHARVESTER_RUN_DB`. Lifecycle rows keep queue, cancellation, and worker state separate from terminal evidence. Imported JSONL is stored without executing discovery, and source attribution is rebuilt from each finding's `sources` array. A SQLite import copies every completed run after validating the database and keeps the original run IDs.
 
-HarvestView keeps schedules, claims, and dispatch reservations in a separate mode-`0600` SQLite database managed through SQLAlchemy. Its default path is `~/.local/share/theHarvester/stash.schedules.sqlite`; set `THEHARVESTER_SCHEDULE_DB` to use another path. This database is local control state and is not included in portable SQLite evidence exports.
+HarvestView keeps schedules, claims, and dispatch reservations in a separate SQLite database managed through SQLAlchemy. On POSIX the database has mode `0600`. On Windows it inherits permissions from its directory. Restrict that directory to the intended account and administrators. Its default path is `~/.local/share/theHarvester/stash.schedules.sqlite`; set `THEHARVESTER_SCHEDULE_DB` to use another path. This database is local control state and is not included in portable SQLite evidence exports.
 
 Six tables hold completed evidence:
 
@@ -144,7 +146,13 @@ Every discovered URL is stored as the `url` result kind. Its source or action or
 
 Hostname and IP evidence use the `hostname` and `ip` result kinds in SQLite, JSONL, the API, and HarvestView. A hostname may be the authorized target itself or a subordinate name, so the result kind does not claim that every value is a subdomain.
 
-Two operational tables support the API: `run_records` stores queue and lifecycle state, and `run_worker_leases` prevents two local workers from claiming the same queue. Runless rows are stored in `legacy_observations`. SQLite upgrades supported schemas during normal initialization.
+Two operational tables support the API: `run_records` stores queue and lifecycle state, and `run_worker_leases` prevents two local workers from claiming the same queue. SQLite upgrades supported schemas during normal initialization.
+
+### Legacy 4.11 observations
+
+When a released 4.11 database contains the five-column `results` table (`domain`, `resource`, `type`, `find_date`, `source`), normal initialization retains its rows locally in `legacy_observations`. The retained columns are `domain`, `resource`, `kind`, `discovered_on`, and `source`; some old type names become canonical kinds. These runless observations do not become finalized evidence records or targets. They lack the run ID, time window, producer outcomes, and complete source/action provenance needed to reconstruct a finalized run. `harvest-report targets`, contributions, and hostname comparisons read finalized runs, so an upgraded database with only legacy observations has no report targets even though the rows remain in the local database.
+
+For access to this history, keep a backup of the original local database and inspect `legacy_observations` with a read-only SQLite client. Treat any query output as sensitive. There is no built-in conversion from these rows to finalized runs or JSONL. A portable SQLite export copies finalized evidence records and excludes `legacy_observations`; JSONL export also requires a finalized run. Neither export replaces a backup of the original local database. See [Moving from 4.11 to 5.0](Moving-from-4.11-to-5.0#preserve-411-sqlite-history-before-upgrading) for the backup step at upgrade time.
 
 ## Screenshots
 
