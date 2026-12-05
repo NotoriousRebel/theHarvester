@@ -2,6 +2,10 @@ name: TheHarvester Python CI
 
 on:
   workflow_call:
+    inputs:
+      require_release_heading:
+        default: false
+        type: boolean
   push:
     branches:
       - '*'
@@ -57,6 +61,8 @@ jobs:
           args: format --check
 
       - name: Test with pytest
+        env:
+          HARVESTER_REQUIRE_RELEASE_HEADING: ${{ inputs.require_release_heading }}
         run: pytest
 
       - name: Type check with ty

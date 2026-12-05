@@ -461,6 +461,34 @@ def test_versioned_assets_and_tooltips_work_at_supported_viewports(
     assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth')
 
 
+def test_keyboard_focus_and_reduced_motion_during_import(harvestview_server_url: str, page: Page) -> None:
+    page.emulate_media(reduced_motion='reduce')
+    page.goto(f'{harvestview_server_url}/')
+    expect(page.get_by_role('heading', name='No enumeration runs yet')).to_be_visible()
+
+    page.keyboard.press('Tab')
+    skip_link = page.get_by_role('link', name='Skip to run evidence')
+    expect(skip_link).to_be_focused()
+    expect(skip_link).to_be_in_viewport()
+    expect(skip_link).to_have_css('outline-style', 'solid')
+    assert skip_link.evaluate('element => parseFloat(getComputedStyle(element).outlineWidth) >= 2')
+    page.keyboard.press('Enter')
+    expect(page.locator('#workbench')).to_be_focused()
+
+    import_button = page.locator('#import-button')
+    import_button.press('Enter')
+    dialog = page.get_by_role('dialog')
+    expect(dialog).to_be_visible()
+    expect(dialog.locator('#result-file')).to_be_focused()
+    assert dialog.evaluate('element => parseFloat(getComputedStyle(element).animationDuration) <= 0.01')
+    assert import_button.evaluate(
+        "element => getComputedStyle(element).transitionDuration.split(',').every(duration => parseFloat(duration) <= 0.01)"
+    )
+    page.keyboard.press('Escape')
+    expect(dialog).to_be_hidden()
+    expect(import_button).to_be_focused()
+
+
 def test_mobile_source_picker_avoids_nested_scroll_and_blocks_unconfigured_sources(
     harvestview_server_url: str,
     page: Page,
@@ -1856,6 +1884,48 @@ def test_completed_empty_import_explains_terminal_outcome(
     assert exported_records[0]['evidence_status'] == 'complete'
     assert exported_records[0]['result_count'] == 0
     assert exported_records[0]['source_executions'][0]['status'] == 'completed'
+
+
+def test_long_imported_target_stays_readable_on_mobile(harvestview_server_url: str, page: Page, tmp_path: Path) -> None:
+    target = (
+        'customer-identity-reconciliation-and-provisioning-api-us-east'
+        '.internal-customer-operations-and-observability-staging.example.test'
+    )
+    evidence_file = tmp_path / 'long-target.jsonl'
+    write_jsonl_evidence(
+        evidence_file,
+        {
+            'run_id': '9015dcc8-5687-4f93-9d65-efbb4262752e',
+            'target': target,
+            'started_at': '2026-08-05T12:00:00+00:00',
+            'completed_at': '2026-08-05T12:00:25+00:00',
+            'status': 'complete',
+            'source_executions': [{'source': 'crtsh', 'status': 'completed', 'result_count': 0, 'duration_ms': 25000}],
+            'results': [],
+        },
+    )
+    page.set_viewport_size({'width': 390, 'height': 844})
+    page.goto(f'{harvestview_server_url}/')
+    page.locator('#import-button').click()
+    page.locator('#result-file').set_input_files(evidence_file)
+    page.locator('#submit-import-button').click()
+
+    history_target = page.locator('#run-list .run-target')
+    expect(history_target).to_have_attribute('title', target)
+    expect(history_target).to_have_css('text-overflow', 'ellipsis')
+    assert history_target.evaluate('element => element.scrollWidth > element.clientWidth')
+
+    detail_target = page.get_by_role('heading', name=target, exact=True)
+    expect(detail_target).to_be_visible()
+    assert detail_target.evaluate(
+        """element => {
+          const text = document.createRange();
+          text.selectNodeContents(element);
+          const lines = [...text.getClientRects()];
+          return lines.length > 1 && lines.every(line => line.left >= 0 && line.right <= innerWidth);
+        }"""
+    )
+    assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth')
 
 
 def test_harvestview_exports_and_reimports_completed_runs_as_sqlite(

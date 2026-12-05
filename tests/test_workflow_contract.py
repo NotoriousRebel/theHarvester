@@ -67,6 +67,12 @@ def test_release_validation_is_manual_and_composes_existing_checks() -> None:
     live_input = workflow['on']['workflow_dispatch']['inputs']['run_live']
     assert live_input['type'] == 'boolean'
     assert live_input['default'] == 'false'
+    release_input = workflow['on']['workflow_dispatch']['inputs']['require_release_heading']
+    assert release_input['type'] == 'boolean'
+    assert release_input['default'] == 'false'
+    assert workflow['jobs']['python-ci']['with']['require_release_heading'] == (
+        "${{ inputs.require_release_heading || github.ref_type == 'tag' }}"
+    )
 
     reused_workflows = {job['uses'] for job in workflow['jobs'].values() if 'uses' in job}
     assert reused_workflows == {

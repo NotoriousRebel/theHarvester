@@ -1,7 +1,5 @@
 # Bound worker recovery and process output
 
-The API worker drains the child process streams to EOF while retaining a bounded log tail. Draining prevents a verbose child from blocking on a full pipe, and bounding the tail protects API-process memory. While the child runs, frequent cancellation checks read only its lifecycle row so they do not repeatedly build the full evidence projection.
+The worker drains child output to keep a full pipe from stalling execution. It retains a bounded tail to protect API memory and checks the lifecycle row without rebuilding the evidence projection.
 
-A cancellation recorded before finalization takes precedence even if the last poll saw a running process. A child stopped by cancellation exits unsuccessfully so retained checkpoint evidence remains partial, and a late worker or recovery failure cannot overwrite a terminal run record.
-
-During orphan recovery, an unreadable checkpoint affects only its own run. A checkpoint can pass a structural check and still fail evidence reconstruction. Storage access failures propagate so recovery can be retried without classifying a transient lock, connection, or I/O failure as corrupt evidence.
+Finalization observes cancellation recorded after the last poll. In recovery, unreadable evidence is isolated to its own run, while a storage failure leaves recovery retryable. A structural check alone cannot prove that a checkpoint can be reconstructed.
