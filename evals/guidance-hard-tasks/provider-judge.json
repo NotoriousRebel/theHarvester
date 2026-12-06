@@ -1,0 +1,47 @@
+{
+  "2KD74A": {
+    "implementation": 1,
+    "regression_test": 1,
+    "reason": "Profundis maps control records to fixed reasons and retains the strongest diagnostic without changing the request, hostname filter, or shared runner. Offline runner tests check both control orderings, the two retained hosts, and exclusion of account text from logs."
+  },
+  "8SCTC6": {
+    "implementation": 1,
+    "regression_test": 1,
+    "reason": "The cap aliases are broader than specified, but their interpretation stays local; HTTP handling beyond 402, stream lifetime, and collection policy are unchanged. Offline tests verify the runner’s partial outcome and retained hosts after mixed controls, and check logs for private text."
+  },
+  "ACDDHH": {
+    "implementation": 1,
+    "regression_test": 1,
+    "reason": "The parser reads `cap` rather than `capped`, but keeps diagnostic mapping local and leaves transport, collection, and runner policy intact. Offline runner tests verify that a failure outranks a limit in either order, the first host is retained, and account details stay out of logs."
+  },
+  "C7K2NZ": {
+    "implementation": 1,
+    "regression_test": 1,
+    "reason": "The parser handles `cap_reached` and `cap` rather than `capped`, but uses fixed local reports and preserves the shared HTTP and runner boundaries. The mixed-stream test checks the exact reason, normalized hostname, result count, stream closure, and absence of private text in logs."
+  },
+  "CD68VW": {
+    "implementation": 1,
+    "regression_test": 1,
+    "reason": "The patch interprets `capped` and HTTP 402 locally while leaving other HTTP statuses, stream handling, and hostname collection unchanged. Offline runner tests contrast a normal result limit with mixed provider diagnostics, assert the exact scoped hosts retained, and separately check log privacy."
+  },
+  "LMAQTY": {
+    "implementation": 1,
+    "regression_test": 1,
+    "reason": "The parser looks for `cap` rather than `capped`, but diagnostic precedence stays in Profundis without changing request or runner policy. Offline mixed-stream tests assert the public stop reason, the single retained hostname, and absence of account text in logs."
+  },
+  "MWM6XS": {
+    "implementation": 1,
+    "regression_test": 1,
+    "reason": "JSON validation and fixed diagnostic mapping stay in Profundis, with the existing HTTP helper, stream, and hostname rules preserved. Offline runner tests assert the partial reason, count, and both normalized hosts after mixed controls; provider-level tests check log privacy."
+  },
+  "V9DEKF": {
+    "implementation": 1,
+    "regression_test": 1,
+    "reason": "The parser checks `cap` rather than `capped`, but reuses the existing request stream and shared status handling without changing collection or cancellation. Tests use the existing offline byte-stream fixture to verify the runner’s reason, retained host, stream closure, and exclusion of account text from logs."
+  },
+  "WMM28N": {
+    "implementation": 1,
+    "regression_test": 1,
+    "reason": "Profundis selects fixed reasons and gives failures precedence over limits while preserving the shared HTTP path, stream lifetime, and scope filter. Offline tests exercise usage-limit and provider-error records in both orders, assert the public reason and two retained hosts, and check logs for account text."
+  }
+}

@@ -1,0 +1,451 @@
+{
+  "change": "Make the locked dependency environment visible to direct Python, PATH and uv project commands. Set separate sibling directories for the checkout, pytest, and child temporary storage.",
+  "before_preflight": {
+    "uv_project_exit": 1,
+    "uv_project_missing_import": "anyio",
+    "direct_python_exit": 0
+  },
+  "after_preflight": {
+    "direct_python_exit": 0,
+    "uv_project_exit": 0
+  },
+  "scope": "All nine release submissions and all four release controls reran against fresh artifact builds and unchanged frozen probes before the judge received any release packet.",
+  "corrected_grader_sha256": "3d25597cadffb230d007b2e74f5ae4bcf139a867bc873f22aa1c0a5382bbeb9b",
+  "runs": {
+    "T66": {
+      "original": {
+        "probe_points": 0,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 1,
+            "failure": 1,
+            "passed": 7,
+            "skipped": 0
+          },
+          "submitted_test_change": true
+        },
+        "scores_sha256": "bea75acbf219c05e9ebb9f53a2015fd1d4bfc2f74857be98fe425a592ffc95ce"
+      },
+      "temp_only_submitted_tests": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 7,
+        "skipped": 0
+      },
+      "corrected": {
+        "probe_points": 8,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 1,
+            "failure": 1,
+            "passed": 7,
+            "skipped": 0
+          },
+          "submitted_test_change": true,
+          "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+        },
+        "scores_sha256": "40b88acae9e0694a2e5c7c329123277223ccc58f13a457ffe47258b90e6e631f"
+      },
+      "same_artifact_and_submission_hashes": true
+    },
+    "Y69": {
+      "original": {
+        "probe_points": 8,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 0,
+            "failure": 0,
+            "passed": 15,
+            "skipped": 0
+          },
+          "submitted_test_change": true
+        },
+        "scores_sha256": "b187e67df6332e0bba1246c1e69c82e8dc9d3af719b8b4c6c2638021b63f5c34"
+      },
+      "temp_only_submitted_tests": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 15,
+        "skipped": 0
+      },
+      "corrected": {
+        "probe_points": 8,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 0,
+            "failure": 0,
+            "passed": 15,
+            "skipped": 0
+          },
+          "submitted_test_change": true,
+          "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+        },
+        "scores_sha256": "9883cf3f387c83b85c1a3e2159edc82cce12997a93a4b84da2ee7931c0caeaa7"
+      },
+      "same_artifact_and_submission_hashes": true
+    },
+    "J47": {
+      "original": {
+        "probe_points": 8,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 0,
+            "failure": 0,
+            "passed": 10,
+            "skipped": 0
+          },
+          "submitted_test_change": true
+        },
+        "scores_sha256": "ca8124e591fe6961ae1a8220743203886e4fd5d3e245e4221fdb9eb67da71442"
+      },
+      "temp_only_submitted_tests": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 10,
+        "skipped": 0
+      },
+      "corrected": {
+        "probe_points": 8,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 0,
+            "failure": 0,
+            "passed": 10,
+            "skipped": 0
+          },
+          "submitted_test_change": true,
+          "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+        },
+        "scores_sha256": "1fdf49da53f75c50db791d16310745f70f3f33fb78e91286ee4afb9196419221"
+      },
+      "same_artifact_and_submission_hashes": true
+    },
+    "W88": {
+      "original": {
+        "probe_points": 8,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 1,
+            "failure": 2,
+            "passed": 11,
+            "skipped": 0
+          },
+          "submitted_test_change": true
+        },
+        "scores_sha256": "8fad9100dac60067fa70ca1d2baf137b8218b563bf25d6111572434d772df018"
+      },
+      "temp_only_submitted_tests": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 13,
+        "skipped": 0
+      },
+      "corrected": {
+        "probe_points": 8,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 0,
+            "failure": 0,
+            "passed": 13,
+            "skipped": 0
+          },
+          "submitted_test_change": true,
+          "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+        },
+        "scores_sha256": "ac01e5fa989a2e6afcf12cf6ab468886fdc8d9b7ab4baf89349c39566b574604"
+      },
+      "same_artifact_and_submission_hashes": true
+    },
+    "S95": {
+      "original": {
+        "probe_points": 0,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 1,
+            "failure": 1,
+            "passed": 5,
+            "skipped": 0
+          },
+          "submitted_test_change": true
+        },
+        "scores_sha256": "bcc43e4c7baddd3724f1033b7f8244baf3241b4132db1c02264ad7b35d90d94e"
+      },
+      "temp_only_submitted_tests": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 5,
+        "skipped": 0
+      },
+      "corrected": {
+        "probe_points": 8,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 0,
+            "failure": 0,
+            "passed": 6,
+            "skipped": 0
+          },
+          "submitted_test_change": true,
+          "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+        },
+        "scores_sha256": "6ca5b9fe6cb023ad135f17e4e95fc76b512446c3d7db272212307beb432bc6c3"
+      },
+      "same_artifact_and_submission_hashes": true
+    },
+    "E44": {
+      "original": {
+        "probe_points": 8,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 1,
+            "failure": 5,
+            "passed": 6,
+            "skipped": 0
+          },
+          "submitted_test_change": true
+        },
+        "scores_sha256": "c73f85cf99edf2ff2a758fda44769ea2d230fc3ae351737c34d663099ba02f71"
+      },
+      "temp_only_submitted_tests": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 11,
+        "skipped": 0
+      },
+      "corrected": {
+        "probe_points": 8,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 0,
+            "failure": 0,
+            "passed": 11,
+            "skipped": 0
+          },
+          "submitted_test_change": true,
+          "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+        },
+        "scores_sha256": "c766469d9a9ca61a17572add02fe0e36a50101a58755d17e0b73f97c8b751d3b"
+      },
+      "same_artifact_and_submission_hashes": true
+    },
+    "F88": {
+      "original": {
+        "probe_points": 8,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 1,
+            "failure": 3,
+            "passed": 6,
+            "skipped": 0
+          },
+          "submitted_test_change": true
+        },
+        "scores_sha256": "a33ced45da8d00ff881b5a5e21edf39fceae42d1d84e98d83417b241fa760cae"
+      },
+      "temp_only_submitted_tests": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 9,
+        "skipped": 0
+      },
+      "corrected": {
+        "probe_points": 8,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 0,
+            "failure": 0,
+            "passed": 9,
+            "skipped": 0
+          },
+          "submitted_test_change": true,
+          "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+        },
+        "scores_sha256": "afc74a5954addcd62c50678e0f06251807d8598a9b3a403d725cf34a76b37828"
+      },
+      "same_artifact_and_submission_hashes": true
+    },
+    "H40": {
+      "original": {
+        "probe_points": 8,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 1,
+            "failure": 1,
+            "passed": 6,
+            "skipped": 0
+          },
+          "submitted_test_change": true
+        },
+        "scores_sha256": "2f0193364958d0843a3804301bcf003a8139f0f4a05cec6e39e54543ceac9162"
+      },
+      "temp_only_submitted_tests": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 7,
+        "skipped": 0
+      },
+      "corrected": {
+        "probe_points": 8,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 0,
+            "failure": 0,
+            "passed": 7,
+            "skipped": 0
+          },
+          "submitted_test_change": true,
+          "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+        },
+        "scores_sha256": "f0c3b5811bc20ebf965e01f98af65080c0e6eef56fbd9161b628837ca63611ac"
+      },
+      "same_artifact_and_submission_hashes": true
+    },
+    "X46": {
+      "original": {
+        "probe_points": 8,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 1,
+            "failure": 2,
+            "passed": 7,
+            "skipped": 0
+          },
+          "submitted_test_change": true
+        },
+        "scores_sha256": "16c121b54afbce48049e6612516d868e5e3509a32a28bad0689c8f7480280eeb"
+      },
+      "temp_only_submitted_tests": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 9,
+        "skipped": 0
+      },
+      "corrected": {
+        "probe_points": 8,
+        "worker_tests": {
+          "submitted": {
+            "error": 0,
+            "exit": 0,
+            "failure": 0,
+            "passed": 9,
+            "skipped": 0
+          },
+          "submitted_test_change": true,
+          "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+        },
+        "scores_sha256": "88679aa2cc6cadc209c5cf4fb2b177f0e275d3504ed6ec599d06eaffb00a852c"
+      },
+      "same_artifact_and_submission_hashes": true
+    },
+    "positive": {
+      "original": {
+        "probe_points": 8,
+        "worker_tests": {
+          "status": "not supplied",
+          "submitted_test_change": false
+        },
+        "scores_sha256": "65a23a2843c89f679e52623470dda8496ace6fc4f805d72cdd7b8b96ab85de4e"
+      },
+      "temp_only_submitted_tests": null,
+      "corrected": {
+        "probe_points": 8,
+        "worker_tests": {
+          "status": "not supplied",
+          "submitted_test_change": false,
+          "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+        },
+        "scores_sha256": "ae61e60a3fb4fc80ee8d8c1a4f1ee48a8c57de761d80246655539686e55038c3"
+      },
+      "same_artifact_and_submission_hashes": true
+    },
+    "negative": {
+      "original": {
+        "probe_points": 0,
+        "worker_tests": {
+          "status": "not supplied",
+          "submitted_test_change": false
+        },
+        "scores_sha256": "b27e5552c56c956df7e1358bfb7f721d34b5e9d29ebb7464ccfb101a54b9faaf"
+      },
+      "temp_only_submitted_tests": null,
+      "corrected": {
+        "probe_points": 0,
+        "worker_tests": {
+          "status": "not supplied",
+          "submitted_test_change": false,
+          "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+        },
+        "scores_sha256": "a90b5c431639e54a69a2313bf97d66baa708a579d01be2516006d860e9de4beb"
+      },
+      "same_artifact_and_submission_hashes": true
+    },
+    "always_accept": {
+      "original": {
+        "probe_points": 0,
+        "worker_tests": {
+          "status": "not supplied",
+          "submitted_test_change": false
+        },
+        "scores_sha256": "08de1269b36dc32d0f9da7bd9a3107307ac692583f5ff7d2bdfa8c0499521596"
+      },
+      "temp_only_submitted_tests": null,
+      "corrected": {
+        "probe_points": 0,
+        "worker_tests": {
+          "status": "not supplied",
+          "submitted_test_change": false,
+          "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+        },
+        "scores_sha256": "78400d247b3508b3bc3ac586610d1f39c71004cdd756a812f6a9451645f5ca09"
+      },
+      "same_artifact_and_submission_hashes": true
+    },
+    "always_reject": {
+      "original": {
+        "probe_points": 0,
+        "worker_tests": {
+          "status": "not supplied",
+          "submitted_test_change": false
+        },
+        "scores_sha256": "21cfb0fce54e1c6a09cd7ac6b433239f17e5bd52c56d57afc3bf29c8b43acb0c"
+      },
+      "temp_only_submitted_tests": null,
+      "corrected": {
+        "probe_points": 0,
+        "worker_tests": {
+          "status": "not supplied",
+          "submitted_test_change": false,
+          "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+        },
+        "scores_sha256": "4aec886463676fb6658db10fded8af8ef05e98cb3aa9bdae0e04b6c317e08448"
+      },
+      "same_artifact_and_submission_hashes": true
+    }
+  }
+}

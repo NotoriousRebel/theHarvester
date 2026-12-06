@@ -1,0 +1,22 @@
+{
+  "provider": {
+    "model": "gpt-6.2-astra",
+    "prompt_sha256": "911ee9c71e9a632e3ac8bf81727631371b16caa36cf5938f09e57a9ec7d22c08",
+    "packet_bytes": 85322,
+    "reported_instruction_sources": [],
+    "reported_environments": [],
+    "tool_calls": 0,
+    "completed": true,
+    "opaque_ids_checked": 18
+  },
+  "release": {
+    "model": "gpt-6.2-astra",
+    "prompt_sha256": "315fd46e6b14786265bcdbd413f838e5e7521e94db3eab04f2f6362670ccc809",
+    "packet_bytes": 211165,
+    "reported_instruction_sources": [],
+    "reported_environments": [],
+    "tool_calls": 0,
+    "completed": true,
+    "opaque_ids_checked": 18
+  }
+}

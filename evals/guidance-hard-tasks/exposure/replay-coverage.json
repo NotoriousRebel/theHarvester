@@ -1,0 +1,100 @@
+{
+  "by_trial": {
+    "B37": {
+      "full_replay": true,
+      "private_calls": 49,
+      "published_calls": 49
+    },
+    "C97": {
+      "full_replay": true,
+      "private_calls": 60,
+      "published_calls": 60
+    },
+    "E44": {
+      "full_replay": true,
+      "private_calls": 58,
+      "published_calls": 58
+    },
+    "F88": {
+      "full_replay": true,
+      "private_calls": 80,
+      "published_calls": 80
+    },
+    "H25": {
+      "full_replay": true,
+      "private_calls": 78,
+      "published_calls": 78
+    },
+    "H40": {
+      "full_replay": true,
+      "private_calls": 65,
+      "published_calls": 65
+    },
+    "J47": {
+      "full_replay": true,
+      "private_calls": 41,
+      "published_calls": 41
+    },
+    "J51": {
+      "full_replay": true,
+      "private_calls": 59,
+      "published_calls": 59
+    },
+    "K20": {
+      "full_replay": true,
+      "private_calls": 59,
+      "published_calls": 59
+    },
+    "N47": {
+      "full_replay": true,
+      "private_calls": 61,
+      "published_calls": 61
+    },
+    "N57": {
+      "full_replay": true,
+      "private_calls": 53,
+      "published_calls": 53
+    },
+    "P60": {
+      "full_replay": true,
+      "private_calls": 59,
+      "published_calls": 59
+    },
+    "S93": {
+      "full_replay": true,
+      "private_calls": 55,
+      "published_calls": 55
+    },
+    "S95": {
+      "full_replay": true,
+      "private_calls": 77,
+      "published_calls": 77
+    },
+    "T66": {
+      "full_replay": true,
+      "private_calls": 72,
+      "published_calls": 72
+    },
+    "W88": {
+      "full_replay": true,
+      "private_calls": 58,
+      "published_calls": 58
+    },
+    "X46": {
+      "full_replay": true,
+      "private_calls": 78,
+      "published_calls": 78
+    },
+    "Y69": {
+      "full_replay": true,
+      "private_calls": 70,
+      "published_calls": 70
+    }
+  },
+  "flagged_argument_count": 30,
+  "private_calls": 1132,
+  "published_calls": 1132,
+  "reviewed_flagged_argument_count": 30,
+  "screened_argument_count": 1132,
+  "selection": "Contiguous reviewed prefix for each trial. Preserved calls reproduce exact original arguments and output hashes."
+}

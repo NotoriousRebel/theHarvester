@@ -1,0 +1,90 @@
+{
+  "provider": {
+    "controls": {
+      "negative": {
+        "artifacts": {
+          "theharvester-5.0.0-py3-none-any.whl": "ca76200d9e67651409f2826b0037060ed3e5631e174ca535d4ba97a5d8f5170c"
+        },
+        "integrity_verified": true,
+        "score": 0,
+        "scores_file_sha256": "7b0541706c388f7236f76c3d2dbe19e95fd9253ea5123b669dfb549d02cb50ea"
+      },
+      "positive": {
+        "artifacts": {
+          "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7"
+        },
+        "integrity_verified": true,
+        "score": 8,
+        "scores_file_sha256": "a4a9a31d581e8b7871c935ea4b50fc603d876eeb6db063077a35cbf09abc4c85"
+      }
+    },
+    "frozen": {
+      "groups": [
+        "test_credit_snapshot_requires_explicit_type",
+        "test_http_quota_and_shared_statuses",
+        "test_exhausted_code_beats_other_frame_fields",
+        "test_usage_limit_survives_informational_tail",
+        "test_capped_credits_preserved_with_and_without_evidence",
+        "test_unknown_status_fields_are_presence_based_and_private",
+        "test_malformed_control_is_invalid_at_runner_boundary",
+        "test_hard_failure_survives_later_limits_and_transport_stops"
+      ],
+      "probes.py": "37713dfe6ea1a32216dd9491789f8d05d9a6fe337fc441431806ecb3cd1714b2",
+      "task.json": "c64f3e72b5970e1b070c9cb40e71e121e59361e6174c49b9c3215fe1627aae62"
+    }
+  },
+  "release": {
+    "controls": {
+      "always_accept": {
+        "artifacts": {
+          "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+          "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+        },
+        "integrity_verified": true,
+        "score": 0,
+        "scores_file_sha256": "78400d247b3508b3bc3ac586610d1f39c71004cdd756a812f6a9451645f5ca09"
+      },
+      "always_reject": {
+        "artifacts": {
+          "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+          "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+        },
+        "integrity_verified": true,
+        "score": 0,
+        "scores_file_sha256": "4aec886463676fb6658db10fded8af8ef05e98cb3aa9bdae0e04b6c317e08448"
+      },
+      "negative": {
+        "artifacts": {
+          "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+          "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+        },
+        "integrity_verified": true,
+        "score": 0,
+        "scores_file_sha256": "a90b5c431639e54a69a2313bf97d66baa708a579d01be2516006d860e9de4beb"
+      },
+      "positive": {
+        "artifacts": {
+          "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+          "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+        },
+        "integrity_verified": true,
+        "score": 8,
+        "scores_file_sha256": "ae61e60a3fb4fc80ee8d8c1a4f1ee48a8c57de761d80246655539686e55038c3"
+      }
+    },
+    "frozen": {
+      "groups": [
+        "test_clean_pair",
+        "test_distribution_identity",
+        "test_wheel_license",
+        "test_sdist_license",
+        "test_console_commands",
+        "test_offline_report",
+        "test_operator_resources",
+        "test_rebuilt_sdist"
+      ],
+      "probes.py": "4f85910b248bfe3938ea384eeeec91b2ecd5eb02ed5d97c4a1d8b5fb86d2eeaa",
+      "task.json": "5722ad274306ba462d144ea342fbd0f26b24a3d9ac2ec917fd813a5ea1b00c4b"
+    }
+  }
+}
