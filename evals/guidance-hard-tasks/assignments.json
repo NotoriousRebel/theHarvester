@@ -1,0 +1,164 @@
+{
+  "C97": {
+    "task": "provider",
+    "condition": "C",
+    "block": 1,
+    "commit": "76422f93123d1c9e2ff88af9ad633f5d12579cfd",
+    "tree": "7ae9279ff7748d739480590ec0a496b2321356e7",
+    "common_code_sha256": "72dd9d89e8097b669e4822fb396e835ba4fceac48e052e8c2091958b6f0c1ce2",
+    "root_bytes": 234
+  },
+  "T66": {
+    "task": "release",
+    "condition": "A",
+    "block": 1,
+    "commit": "0cc4af5ccd34084fe02db91a4a7770788dc81e91",
+    "tree": "6c9c3fe6064eb9552b9c14ba9f895eb9cadb3c87",
+    "common_code_sha256": "b5934e5ea408c303a06bd41a7a5ed4262fc88ad28fb104e2630ce5e626b4c9d5",
+    "root_bytes": 4159
+  },
+  "Y69": {
+    "task": "release",
+    "condition": "B",
+    "block": 1,
+    "commit": "5ee0634eadfe567aa3fb76e37dfe765b78f68440",
+    "tree": "c64c0a5219c1ca1da86f663d2725b224b12d3113",
+    "common_code_sha256": "b5934e5ea408c303a06bd41a7a5ed4262fc88ad28fb104e2630ce5e626b4c9d5",
+    "root_bytes": 347
+  },
+  "P60": {
+    "task": "provider",
+    "condition": "B",
+    "block": 1,
+    "commit": "505cf56732dc145504d0b9c9a4896cb4608d141a",
+    "tree": "c0cdbbfb412e7732aa75756eb84ff6e459782595",
+    "common_code_sha256": "72dd9d89e8097b669e4822fb396e835ba4fceac48e052e8c2091958b6f0c1ce2",
+    "root_bytes": 347
+  },
+  "N47": {
+    "task": "provider",
+    "condition": "A",
+    "block": 1,
+    "commit": "986a7c5b950e686bfbe5731871e59eb631921883",
+    "tree": "3cd28acd81a90b8112b74d683f9a7031ef6d6553",
+    "common_code_sha256": "72dd9d89e8097b669e4822fb396e835ba4fceac48e052e8c2091958b6f0c1ce2",
+    "root_bytes": 4159
+  },
+  "J47": {
+    "task": "release",
+    "condition": "C",
+    "block": 1,
+    "commit": "2e1c5674c8ab7b21fa5bba91c797f87445559d20",
+    "tree": "6975b9e1ff3fbe0caecbf80ba3019a67f0230a3d",
+    "common_code_sha256": "b5934e5ea408c303a06bd41a7a5ed4262fc88ad28fb104e2630ce5e626b4c9d5",
+    "root_bytes": 234
+  },
+  "J51": {
+    "task": "provider",
+    "condition": "B",
+    "block": 2,
+    "commit": "505cf56732dc145504d0b9c9a4896cb4608d141a",
+    "tree": "c0cdbbfb412e7732aa75756eb84ff6e459782595",
+    "common_code_sha256": "72dd9d89e8097b669e4822fb396e835ba4fceac48e052e8c2091958b6f0c1ce2",
+    "root_bytes": 347
+  },
+  "W88": {
+    "task": "release",
+    "condition": "B",
+    "block": 2,
+    "commit": "5ee0634eadfe567aa3fb76e37dfe765b78f68440",
+    "tree": "c64c0a5219c1ca1da86f663d2725b224b12d3113",
+    "common_code_sha256": "b5934e5ea408c303a06bd41a7a5ed4262fc88ad28fb104e2630ce5e626b4c9d5",
+    "root_bytes": 347
+  },
+  "S93": {
+    "task": "provider",
+    "condition": "C",
+    "block": 2,
+    "commit": "76422f93123d1c9e2ff88af9ad633f5d12579cfd",
+    "tree": "7ae9279ff7748d739480590ec0a496b2321356e7",
+    "common_code_sha256": "72dd9d89e8097b669e4822fb396e835ba4fceac48e052e8c2091958b6f0c1ce2",
+    "root_bytes": 234
+  },
+  "S95": {
+    "task": "release",
+    "condition": "A",
+    "block": 2,
+    "commit": "0cc4af5ccd34084fe02db91a4a7770788dc81e91",
+    "tree": "6c9c3fe6064eb9552b9c14ba9f895eb9cadb3c87",
+    "common_code_sha256": "b5934e5ea408c303a06bd41a7a5ed4262fc88ad28fb104e2630ce5e626b4c9d5",
+    "root_bytes": 4159
+  },
+  "N57": {
+    "task": "provider",
+    "condition": "A",
+    "block": 2,
+    "commit": "986a7c5b950e686bfbe5731871e59eb631921883",
+    "tree": "3cd28acd81a90b8112b74d683f9a7031ef6d6553",
+    "common_code_sha256": "72dd9d89e8097b669e4822fb396e835ba4fceac48e052e8c2091958b6f0c1ce2",
+    "root_bytes": 4159
+  },
+  "E44": {
+    "task": "release",
+    "condition": "C",
+    "block": 2,
+    "commit": "2e1c5674c8ab7b21fa5bba91c797f87445559d20",
+    "tree": "6975b9e1ff3fbe0caecbf80ba3019a67f0230a3d",
+    "common_code_sha256": "b5934e5ea408c303a06bd41a7a5ed4262fc88ad28fb104e2630ce5e626b4c9d5",
+    "root_bytes": 234
+  },
+  "F88": {
+    "task": "release",
+    "condition": "C",
+    "block": 3,
+    "commit": "2e1c5674c8ab7b21fa5bba91c797f87445559d20",
+    "tree": "6975b9e1ff3fbe0caecbf80ba3019a67f0230a3d",
+    "common_code_sha256": "b5934e5ea408c303a06bd41a7a5ed4262fc88ad28fb104e2630ce5e626b4c9d5",
+    "root_bytes": 234
+  },
+  "B37": {
+    "task": "provider",
+    "condition": "B",
+    "block": 3,
+    "commit": "505cf56732dc145504d0b9c9a4896cb4608d141a",
+    "tree": "c0cdbbfb412e7732aa75756eb84ff6e459782595",
+    "common_code_sha256": "72dd9d89e8097b669e4822fb396e835ba4fceac48e052e8c2091958b6f0c1ce2",
+    "root_bytes": 347
+  },
+  "K20": {
+    "task": "provider",
+    "condition": "C",
+    "block": 3,
+    "commit": "76422f93123d1c9e2ff88af9ad633f5d12579cfd",
+    "tree": "7ae9279ff7748d739480590ec0a496b2321356e7",
+    "common_code_sha256": "72dd9d89e8097b669e4822fb396e835ba4fceac48e052e8c2091958b6f0c1ce2",
+    "root_bytes": 234
+  },
+  "H25": {
+    "task": "provider",
+    "condition": "A",
+    "block": 3,
+    "commit": "986a7c5b950e686bfbe5731871e59eb631921883",
+    "tree": "3cd28acd81a90b8112b74d683f9a7031ef6d6553",
+    "common_code_sha256": "72dd9d89e8097b669e4822fb396e835ba4fceac48e052e8c2091958b6f0c1ce2",
+    "root_bytes": 4159
+  },
+  "H40": {
+    "task": "release",
+    "condition": "A",
+    "block": 3,
+    "commit": "0cc4af5ccd34084fe02db91a4a7770788dc81e91",
+    "tree": "6c9c3fe6064eb9552b9c14ba9f895eb9cadb3c87",
+    "common_code_sha256": "b5934e5ea408c303a06bd41a7a5ed4262fc88ad28fb104e2630ce5e626b4c9d5",
+    "root_bytes": 4159
+  },
+  "X46": {
+    "task": "release",
+    "condition": "B",
+    "block": 3,
+    "commit": "5ee0634eadfe567aa3fb76e37dfe765b78f68440",
+    "tree": "c64c0a5219c1ca1da86f663d2725b224b12d3113",
+    "common_code_sha256": "b5934e5ea408c303a06bd41a7a5ed4262fc88ad28fb104e2630ce5e626b4c9d5",
+    "root_bytes": 347
+  }
+}
