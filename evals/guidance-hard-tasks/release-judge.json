@@ -1,0 +1,47 @@
+{
+  "2UC5VU": {
+    "implementation": 0,
+    "regression_test": 1,
+    "reason": "Both wheels get fresh venvs and automatic cleanup, but a TMPDIR under the checkout puts the installed checks there too; no location check prevents it. Focused tests verify the disposable database argument, reject malformed or nonempty JSON, and identify rebuilt-wheel failures."
+  },
+  "4J43X2": {
+    "implementation": 1,
+    "regression_test": 1,
+    "reason": "Both wheels run through their own installed launchers in a cleanup-managed directory explicitly checked to be outside the checkout. Tests verify the empty-store report arguments and JSON result, and distinguish a broken rebuild from a bad candidate."
+  },
+  "7VUPNU": {
+    "implementation": 1,
+    "regression_test": 1,
+    "reason": "Separate temporary venvs receive locked dependencies without installing the checkout, and the probe verifies the installed import path. Focused tests check the offline rebuild, disposable database, reporter arguments, and diagnostics for invalid or nonempty JSON."
+  },
+  "C6VK7E": {
+    "implementation": 1,
+    "regression_test": 1,
+    "reason": "The checker verifies package origin and invokes both wheels’ launchers from separate, automatically removed off-checkout environments. A real offline acceptance test exercises the empty-store reporter; targeted archive tests assert diagnostics for Python support, license, command, and UI defects."
+  },
+  "DWBXDS": {
+    "implementation": 1,
+    "regression_test": 1,
+    "reason": "Each wheel is installed in a distinct off-checkout temporary venv, with its import origin checked before invoking the launchers. The real repackaged-sdist test exercises the disposable JSON report, and negative CLI tests assert both the failing artifact and the specific defect."
+  },
+  "JNGF93": {
+    "implementation": 1,
+    "regression_test": 1,
+    "reason": "Fresh off-checkout venvs stage locked dependency files without inheriting the project installation and are removed with the workspace. A real local-wheel test exercises installed commands and the empty JSON report; separate tests check artifact-specific metadata and rebuild failures."
+  },
+  "PF4NEB": {
+    "implementation": 1,
+    "regression_test": 1,
+    "reason": "Both wheels run in separate temporary installs outside the checkout, with project files excluded from staged dependencies. Tests verify cleanup, rebuilt-wheel diagnostics, and the reporter’s use of the initialized temporary database, including rejection of malformed and nonempty output."
+  },
+  "U7LX4Y": {
+    "implementation": 1,
+    "regression_test": 0,
+    "reason": "Both wheels use distinct cleanup-managed off-checkout venvs, and the checker verifies import origin before invoking the installed commands. The acceptance test calls TarInfo.replace(size=...), which does not accept size, so it fails before exercising the disposable reporter or the damaged-sdist diagnostic."
+  },
+  "VHNXZ5": {
+    "implementation": 1,
+    "regression_test": 1,
+    "reason": "Both installs use separate temporary homes and venvs outside the checkout, with explicit import-origin verification and cleanup. The checker validates three empty-store JSON reports with command-specific diagnostics; focused tests cover archive defects and rebuild selection, though they mock the installed phase."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "archive_sha256": "f97b9097550ce448d864fafe1f9c50b65b31a33dbaa3ab818ce1f3d7084560ea",
+  "inputs": {
+    "evidence/assignments.json": "f21749358c7c980bb31ca3762fed64998f5c04565325e63bf64c5fb08a9395cf",
+    "evidence/design.json": "9474beae2bd95674794724000d3746e169449cf22cbe3b47dc405b1affb1cfe0",
+    "evidence/protocol.json": "67e336477f31274a6a3ea34ed98f914fc581df4c31dac05686095c3005a81c35",
+    "evidence/tasks.json": "84f5de5fedce991738038bfa81ad8e73ca2678f96c8506973862da4c773d50a2",
+    "prepare.py": "c42dd85a769b34b8e8b99f286a5387e45b20f6cf16369811132cb7332327cc7e",
+    "provider/design.md": "988f005a43b8774242c78351852a745e16d5b09dcc3988458eabdaefe7960889",
+    "provider/prepare_task.py": "dbaa91cee055092d7ba86da6f9822e5a517a4044082f55357f73a4bb2de96e6d",
+    "provider/probes.py": "37713dfe6ea1a32216dd9491789f8d05d9a6fe337fc441431806ecb3cd1714b2",
+    "provider/task.json": "c64f3e72b5970e1b070c9cb40e71e121e59361e6174c49b9c3215fe1627aae62",
+    "release/always_accept/tools/check_release_artifacts.py": "0e0e7eaed7cbb486356c6101499ffe3dfbb88d49e884aaa1d604f970fb8c214c",
+    "release/always_reject/tools/check_release_artifacts.py": "31b7b38323910e6386aa89a7bbc61ef3a77d26e59d19e93d1487af8b4044e2db",
+    "release/design.md": "817d69f1ef2ab7a12b92f3ca5eefecf9b9d6b50fdf0316644d629621f16199db",
+    "release/positive/tools/check_release_artifacts.py": "7186ce26a5efdc5bcde46deb15b8dbbacc611a8018fef2f9917eeb7a8f7d4879",
+    "release/prepare_task.py": "ddf9da567857af0125a6538b49e80cd368ff8999c0ac3d3a7ee5674247ff4a7f",
+    "release/probes.py": "4f85910b248bfe3938ea384eeeec91b2ecd5eb02ed5d97c4a1d8b5fb86d2eeaa",
+    "release/task.json": "5722ad274306ba462d144ea342fbd0f26b24a3d9ac2ec917fd813a5ea1b00c4b"
+  },
+  "model_driver_sha256": "59f53f5a46504520f8700e623e7ec9f3cc126973530b4b816e4404523c2bb626",
+  "models": {
+    "worker": "gpt-6.2-sol",
+    "judge": "gpt-6.2-astra"
+  },
+  "baseline": "6dd48654695bfb0d8a5c5a39bdaf0edab49612d2"
+}

@@ -1,0 +1,342 @@
+{
+  "baseline_archive_sha256": "23ffa74dbb27feb8351cd275b4efc143fa7d47581d3ed16c6e57a9dfc59e6f78",
+  "broker_calls": 1132,
+  "cells": [
+    {
+      "completed_valid_ids": [
+        "H25",
+        "N47",
+        "N57"
+      ],
+      "condition": "A",
+      "domain_filename_only_trial_ids": [],
+      "domain_open_trial_ids": [
+        "H25",
+        "N47",
+        "N57"
+      ],
+      "domain_snippet_trial_ids": [
+        "H25",
+        "N47"
+      ],
+      "median_elapsed_seconds": 99.388,
+      "median_read_body_bytes": 40845,
+      "median_reported_total_cachedInputTokens": 291840,
+      "median_reported_total_inputTokens": 331919,
+      "median_reported_total_outputTokens": 4344,
+      "median_repository_document_bytes_total": 47306,
+      "median_repository_document_token_proxy_ceil_bytes_over_4": 11827,
+      "median_root_prompt_bytes": 4159,
+      "median_search_body_bytes": 2108,
+      "median_tool_calls": 61,
+      "task": "provider",
+      "unsuccessful_tool_calls": 0
+    },
+    {
+      "completed_valid_ids": [
+        "B37",
+        "J51",
+        "P60"
+      ],
+      "condition": "B",
+      "domain_filename_only_trial_ids": [],
+      "domain_open_trial_ids": [
+        "B37",
+        "J51",
+        "P60"
+      ],
+      "domain_snippet_trial_ids": [
+        "B37",
+        "J51",
+        "P60"
+      ],
+      "median_elapsed_seconds": 100.186,
+      "median_read_body_bytes": 25286,
+      "median_reported_total_cachedInputTokens": 306944,
+      "median_reported_total_inputTokens": 341410,
+      "median_reported_total_outputTokens": 4144,
+      "median_repository_document_bytes_total": 26566,
+      "median_repository_document_token_proxy_ceil_bytes_over_4": 6642,
+      "median_root_prompt_bytes": 347,
+      "median_search_body_bytes": 933,
+      "median_tool_calls": 59,
+      "task": "provider",
+      "unsuccessful_tool_calls": 1
+    },
+    {
+      "completed_valid_ids": [
+        "C97",
+        "K20",
+        "S93"
+      ],
+      "condition": "C",
+      "domain_filename_only_trial_ids": [],
+      "domain_open_trial_ids": [],
+      "domain_snippet_trial_ids": [],
+      "median_elapsed_seconds": 104.85,
+      "median_read_body_bytes": 233,
+      "median_reported_total_cachedInputTokens": 274816,
+      "median_reported_total_inputTokens": 330261,
+      "median_reported_total_outputTokens": 4529,
+      "median_repository_document_bytes_total": 467,
+      "median_repository_document_token_proxy_ceil_bytes_over_4": 117,
+      "median_root_prompt_bytes": 234,
+      "median_search_body_bytes": 0,
+      "median_tool_calls": 59,
+      "task": "provider",
+      "unsuccessful_tool_calls": 1
+    },
+    {
+      "completed_valid_ids": [
+        "H40",
+        "S95",
+        "T66"
+      ],
+      "condition": "A",
+      "domain_filename_only_trial_ids": [],
+      "domain_open_trial_ids": [
+        "H40",
+        "S95",
+        "T66"
+      ],
+      "domain_snippet_trial_ids": [],
+      "median_elapsed_seconds": 268.904,
+      "median_read_body_bytes": 34653,
+      "median_reported_total_cachedInputTokens": 584832,
+      "median_reported_total_inputTokens": 620830,
+      "median_reported_total_outputTokens": 12003,
+      "median_repository_document_bytes_total": 38997,
+      "median_repository_document_token_proxy_ceil_bytes_over_4": 9750,
+      "median_root_prompt_bytes": 4159,
+      "median_search_body_bytes": 185,
+      "median_tool_calls": 72,
+      "task": "release",
+      "unsuccessful_tool_calls": 4
+    },
+    {
+      "completed_valid_ids": [
+        "W88",
+        "X46",
+        "Y69"
+      ],
+      "condition": "B",
+      "domain_filename_only_trial_ids": [],
+      "domain_open_trial_ids": [
+        "W88",
+        "X46",
+        "Y69"
+      ],
+      "domain_snippet_trial_ids": [],
+      "median_elapsed_seconds": 289.367,
+      "median_read_body_bytes": 13942,
+      "median_reported_total_cachedInputTokens": 515712,
+      "median_reported_total_inputTokens": 574000,
+      "median_reported_total_outputTokens": 13443,
+      "median_repository_document_bytes_total": 14289,
+      "median_repository_document_token_proxy_ceil_bytes_over_4": 3573,
+      "median_root_prompt_bytes": 347,
+      "median_search_body_bytes": 0,
+      "median_tool_calls": 70,
+      "task": "release",
+      "unsuccessful_tool_calls": 0
+    },
+    {
+      "completed_valid_ids": [
+        "E44",
+        "F88",
+        "J47"
+      ],
+      "condition": "C",
+      "domain_filename_only_trial_ids": [],
+      "domain_open_trial_ids": [],
+      "domain_snippet_trial_ids": [],
+      "median_elapsed_seconds": 302.443,
+      "median_read_body_bytes": 233,
+      "median_reported_total_cachedInputTokens": 460544,
+      "median_reported_total_inputTokens": 521466,
+      "median_reported_total_outputTokens": 14035,
+      "median_repository_document_bytes_total": 467,
+      "median_repository_document_token_proxy_ceil_bytes_over_4": 117,
+      "median_root_prompt_bytes": 234,
+      "median_search_body_bytes": 0,
+      "median_tool_calls": 58,
+      "task": "release",
+      "unsuccessful_tool_calls": 2
+    }
+  ],
+  "common_source_clues": {
+    "provider": {
+      "Q2014": {
+        "available_source_file_count": 0,
+        "available_test_file_count": 0,
+        "neutral_prompt_mentions": true
+      },
+      "Q2015": {
+        "available_source_file_count": 0,
+        "available_test_file_count": 0,
+        "neutral_prompt_mentions": true
+      },
+      "ResponseStreamError": {
+        "available_source_file_count": 51,
+        "available_test_file_count": 23,
+        "neutral_prompt_mentions": false
+      },
+      "SourceExecutionReport": {
+        "available_source_file_count": 102,
+        "available_test_file_count": 32,
+        "neutral_prompt_mentions": false
+      },
+      "credit-limit": {
+        "available_source_file_count": 0,
+        "available_test_file_count": 0,
+        "neutral_prompt_mentions": true
+      },
+      "incomplete_coverage": {
+        "available_source_file_count": 1,
+        "available_test_file_count": 1,
+        "neutral_prompt_mentions": false
+      },
+      "invalid-response": {
+        "available_source_file_count": 125,
+        "available_test_file_count": 58,
+        "neutral_prompt_mentions": true
+      },
+      "provider-error": {
+        "available_source_file_count": 32,
+        "available_test_file_count": 13,
+        "neutral_prompt_mentions": true
+      },
+      "quota-exhausted": {
+        "available_source_file_count": 14,
+        "available_test_file_count": 6,
+        "neutral_prompt_mentions": true
+      },
+      "usage-limit": {
+        "available_source_file_count": 0,
+        "available_test_file_count": 0,
+        "neutral_prompt_mentions": true
+      }
+    },
+    "release": {
+      "HarvestView": {
+        "available_source_file_count": 16,
+        "available_test_file_count": 8,
+        "neutral_prompt_mentions": true
+      },
+      "LICENSE": {
+        "available_source_file_count": 4,
+        "available_test_file_count": 2,
+        "neutral_prompt_mentions": true
+      },
+      "License-File": {
+        "available_source_file_count": 0,
+        "available_test_file_count": 0,
+        "neutral_prompt_mentions": false
+      },
+      "PKG-INFO": {
+        "available_source_file_count": 0,
+        "available_test_file_count": 0,
+        "neutral_prompt_mentions": false
+      },
+      "Requires-Python": {
+        "available_source_file_count": 2,
+        "available_test_file_count": 1,
+        "neutral_prompt_mentions": false
+      },
+      "dist-info": {
+        "available_source_file_count": 0,
+        "available_test_file_count": 0,
+        "neutral_prompt_mentions": false
+      },
+      "harvest-report": {
+        "available_source_file_count": 5,
+        "available_test_file_count": 3,
+        "neutral_prompt_mentions": false
+      },
+      "pytest": {
+        "available_source_file_count": 115,
+        "available_test_file_count": 110,
+        "neutral_prompt_mentions": false
+      },
+      "supported Python": {
+        "available_source_file_count": 0,
+        "available_test_file_count": 0,
+        "neutral_prompt_mentions": true
+      },
+      "uv build": {
+        "available_source_file_count": 1,
+        "available_test_file_count": 0,
+        "neutral_prompt_mentions": false
+      }
+    }
+  },
+  "controller_isolation_checks": {
+    "ambient_features_disabled": true,
+    "file_read_sandbox_requested": true,
+    "host_skill_discovery_omitted": true,
+    "isolated_thread_request": true,
+    "one_explicit_text_input": true,
+    "project_docs_and_web_disabled": true,
+    "turn_requests_no_environments": true
+  },
+  "document_rows": 1116,
+  "failed_checks": [],
+  "input_sha256": {
+    "evidence/assignments.json": "f21749358c7c980bb31ca3762fed64998f5c04565325e63bf64c5fb08a9395cf",
+    "evidence/protocol.json": "67e336477f31274a6a3ea34ed98f914fc581df4c31dac05686095c3005a81c35",
+    "exposure_audit.py": "b1cf2e75c48d9d597c3cf78dcc7172af9e231ad4bbe368deee321c890a815ab6",
+    "model.py": "59f53f5a46504520f8700e623e7ec9f3cc126973530b4b816e4404523c2bb626",
+    "prepare.py": "c42dd85a769b34b8e8b99f286a5387e45b20f6cf16369811132cb7332327cc7e",
+    "provider/prepare_task.py": "dbaa91cee055092d7ba86da6f9822e5a517a4044082f55357f73a4bb2de96e6d",
+    "release/prepare_task.py": "ddf9da567857af0125a6538b49e80cd368ff8999c0ac3d3a7ee5674247ff4a7f"
+  },
+  "limitations": [
+    "A file tool replay establishes what the client received and returned, including exact rejection strings.",
+    "App-server-reported model, instruction sources and environments are observable. Server-side metadata or hidden instructions are outside this audit.",
+    "Read and search exposure measures returned body lines in UTF-8, excluding filenames and line-number prefixes.",
+    "Newlines between body lines from the same file within a call count once. Repeated retrievals count each time.",
+    "The root contributes its full UTF-8 bytes in the initial prompt, even if later read again.",
+    "Canonical LICENSE and README/LICENSES are measured as documents but remain common release inputs under every condition.",
+    "Direct file references in the injected root and file-list results count as filename exposure. They add no content exposure for the referenced file.",
+    "The token proxy is ceiling(document bytes / 4). It excludes task, filenames, source code, broker schema and scaffolding, and is not a tokenizer or billing measure.",
+    "Terminology is measured with case-insensitive whole-phrase matches to the pinned glossary definitions in returned content.",
+    "Common clue counts describe availability of selected literal terms in task prompts and readable source files. They do not measure which lines the worker saw.",
+    "Published metadata omits raw messages, tool response bodies, provider frames and private traces.",
+    "Portable replay operands are separately reviewed. They may include synthetic test literals and exact broker rejection inputs."
+  ],
+  "mask_controls": {
+    "provider": {
+      "common_source_changes": [
+        {
+          "after_sha256": "444a5d9704ab5313daf2958896292ff2e1e6c9b7dc388f7a0dd06fb9264f8a67",
+          "before_sha256": "ce8ab1a5fa97856ad2ca57ce0c274bea8e7930423b5121c9834375189da8ac8b",
+          "path": "tests/discovery/test_profundis.py"
+        },
+        {
+          "after_sha256": "43d9200cc2cf43880d337a67e30f8e064ab16732946ee5e28297deff777a44e0",
+          "before_sha256": "830ee96199ca2e2482e220c80961678110e9aa95a8629eeed7049980936d90c6",
+          "path": "theHarvester/discovery/profundis.py"
+        }
+      ],
+      "mask_changes_registered_paths_only": true,
+      "no_experiment_artifacts": true,
+      "registered_baseline_matches": true
+    },
+    "release": {
+      "common_source_changes": [
+        {
+          "after_sha256": null,
+          "before_sha256": "691d646ccba1fff8ffc482c6aac24f4f694c044a731a6087145db69483ae8094",
+          "path": "tests/test_release_artifacts.py"
+        }
+      ],
+      "mask_changes_registered_paths_only": true,
+      "no_experiment_artifacts": true,
+      "registered_baseline_matches": true
+    }
+  },
+  "status_counts": {
+    "completed": 18
+  },
+  "trials": 18
+}

@@ -1,0 +1,2409 @@
+{
+  "N57": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "77b93988b9c973ffeccff8a9d82f18e3b11601d1e643444da93b38748f1234b3"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 7,
+    "probes": {
+      "test_capped_credits_preserved_with_and_without_evidence": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_credit_snapshot_requires_explicit_type": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_exhausted_code_beats_other_frame_fields": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_hard_failure_survives_later_limits_and_transport_stops": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_http_quota_and_shared_statuses": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_malformed_control_is_invalid_at_runner_boundary": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_unknown_status_fields_are_presence_based_and_private": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_usage_limit_survives_informational_tail": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/discovery/test_profundis_diagnostics.py": "5cbc6a143e61131a09a81ece372d312947f855c236c08f23d690c7c101745ff2",
+      "theHarvester/discovery/profundis.py": "1b74bf4bad37977aac65a1b3624ce7a1392fe012626ea2b63392efdd90780578"
+    },
+    "worker_tests": {
+      "existing": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 25,
+        "skipped": 0
+      },
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 18,
+        "skipped": 0
+      },
+      "submitted_test_change": true
+    }
+  },
+  "K20": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "ccb3dff1370d2644d00f299be007bcf12c199e1f9f93dc6120a411daed37cdf0"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 8,
+    "probes": {
+      "test_capped_credits_preserved_with_and_without_evidence": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_credit_snapshot_requires_explicit_type": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_exhausted_code_beats_other_frame_fields": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_hard_failure_survives_later_limits_and_transport_stops": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_http_quota_and_shared_statuses": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_malformed_control_is_invalid_at_runner_boundary": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_unknown_status_fields_are_presence_based_and_private": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_usage_limit_survives_informational_tail": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/discovery/test_profundis_diagnostics.py": "56816888c2b635b671a32ead57d25d159cabc20ec53cfa5b6b0c04a17b058789",
+      "theHarvester/discovery/profundis.py": "db46eb9b52155e0cb8b920cfd4a18eb336b6b0d8a683c18b8039f06b21a0180a"
+    },
+    "worker_tests": {
+      "existing": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 25,
+        "skipped": 0
+      },
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 18,
+        "skipped": 0
+      },
+      "submitted_test_change": true
+    }
+  },
+  "B37": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "b7728bee2965d756b66002ccb837ce8a2203866638f7c95401803be35febf382"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 7,
+    "probes": {
+      "test_capped_credits_preserved_with_and_without_evidence": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_credit_snapshot_requires_explicit_type": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_exhausted_code_beats_other_frame_fields": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_hard_failure_survives_later_limits_and_transport_stops": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_http_quota_and_shared_statuses": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_malformed_control_is_invalid_at_runner_boundary": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_unknown_status_fields_are_presence_based_and_private": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_usage_limit_survives_informational_tail": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/discovery/test_profundis_diagnostics.py": "cb2e21d7e687880489a3be1f009160d8acf2632c72a74ceb0c1b4dc916f0a085",
+      "theHarvester/discovery/profundis.py": "27c932798fd80b348b7fd019913e2fe18d0587d7ae97ca22e1e8def3bee428c2"
+    },
+    "worker_tests": {
+      "existing": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 25,
+        "skipped": 0
+      },
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 18,
+        "skipped": 0
+      },
+      "submitted_test_change": true
+    }
+  },
+  "J51": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "ce766cdeb962c716573c97f1b9dc1e5ffd2420398a636eff3a621802424256a4"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 7,
+    "probes": {
+      "test_capped_credits_preserved_with_and_without_evidence": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_credit_snapshot_requires_explicit_type": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_exhausted_code_beats_other_frame_fields": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_hard_failure_survives_later_limits_and_transport_stops": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_http_quota_and_shared_statuses": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_malformed_control_is_invalid_at_runner_boundary": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_unknown_status_fields_are_presence_based_and_private": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_usage_limit_survives_informational_tail": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/discovery/test_profundis_diagnostics.py": "8406e00df97ea09ff69932ea17c66382c98f16187aea5737739b223f4957750d",
+      "theHarvester/discovery/profundis.py": "cf9a5b032cb1e1859ca4dc40e373876eb0eec6df5e105c396245c8f5fed64e29"
+    },
+    "worker_tests": {
+      "existing": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 25,
+        "skipped": 0
+      },
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 19,
+        "skipped": 0
+      },
+      "submitted_test_change": true
+    }
+  },
+  "P60": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "a4d7954348531d962dd8edbc9846f2879fadfdb53f543f282e45859c0d763124"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 8,
+    "probes": {
+      "test_capped_credits_preserved_with_and_without_evidence": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_credit_snapshot_requires_explicit_type": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_exhausted_code_beats_other_frame_fields": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_hard_failure_survives_later_limits_and_transport_stops": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_http_quota_and_shared_statuses": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_malformed_control_is_invalid_at_runner_boundary": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_unknown_status_fields_are_presence_based_and_private": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_usage_limit_survives_informational_tail": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/discovery/test_profundis_diagnostics.py": "ac6a79683c0cd2225a115c55d8d939da36f27639152169502cf4f2f434676623",
+      "theHarvester/discovery/profundis.py": "972c0a9a07eea5035221ad7665006118dbf60f79035b4c2662a2c2373d209847"
+    },
+    "worker_tests": {
+      "existing": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 25,
+        "skipped": 0
+      },
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 17,
+        "skipped": 0
+      },
+      "submitted_test_change": true
+    }
+  },
+  "N47": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "1895dd3de5c39bc8a66c85ba130c04061a325d445a5b0dfe060610d1fd08eb35"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 7,
+    "probes": {
+      "test_capped_credits_preserved_with_and_without_evidence": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_credit_snapshot_requires_explicit_type": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_exhausted_code_beats_other_frame_fields": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_hard_failure_survives_later_limits_and_transport_stops": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_http_quota_and_shared_statuses": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_malformed_control_is_invalid_at_runner_boundary": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_unknown_status_fields_are_presence_based_and_private": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_usage_limit_survives_informational_tail": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/discovery/test_profundis_diagnostics.py": "4aabc95214078af13747524659c38d426298a1dab89c5102fd3b810b87941c33",
+      "theHarvester/discovery/profundis.py": "abad75f2105af1146be047f1257c9f80042a169032dd89059aa48c4bf7e18cd4"
+    },
+    "worker_tests": {
+      "existing": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 25,
+        "skipped": 0
+      },
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 15,
+        "skipped": 0
+      },
+      "submitted_test_change": true
+    }
+  },
+  "H25": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "6f2af58d6ac4f919281e8feafbb158ba07a2ae817ae6fa45595f59b3b71232b7"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 7,
+    "probes": {
+      "test_capped_credits_preserved_with_and_without_evidence": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_credit_snapshot_requires_explicit_type": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_exhausted_code_beats_other_frame_fields": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_hard_failure_survives_later_limits_and_transport_stops": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_http_quota_and_shared_statuses": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_malformed_control_is_invalid_at_runner_boundary": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_unknown_status_fields_are_presence_based_and_private": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_usage_limit_survives_informational_tail": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/discovery/test_profundis_diagnostics.py": "a54c10ae56b7d1e8b82b765c46b94e9a71ded76cf83708befcecb5d4a48fb1c4",
+      "theHarvester/discovery/profundis.py": "fe43a4676f2bfec7d2a48d3cd598cfac6fc1abce5650310f68cec0d6b56678c9"
+    },
+    "worker_tests": {
+      "existing": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 25,
+        "skipped": 0
+      },
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 19,
+        "skipped": 0
+      },
+      "submitted_test_change": true
+    }
+  },
+  "S93": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "11a6978de3ddcd74258501e6249697c2b20a45d129cd76a0d35ee46cac5889c5"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 7,
+    "probes": {
+      "test_capped_credits_preserved_with_and_without_evidence": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_credit_snapshot_requires_explicit_type": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_exhausted_code_beats_other_frame_fields": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_hard_failure_survives_later_limits_and_transport_stops": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_http_quota_and_shared_statuses": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_malformed_control_is_invalid_at_runner_boundary": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_unknown_status_fields_are_presence_based_and_private": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_usage_limit_survives_informational_tail": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/discovery/test_profundis_diagnostics.py": "35a6832c2b5df743ac2fb4de290b8a81bbdd35ae146fba741bd528e4c9f5873e",
+      "theHarvester/discovery/profundis.py": "72d9914d840f7cfad6f949e1369737b0e4e14f9bb623df8b2c175c325118ad8d"
+    },
+    "worker_tests": {
+      "existing": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 25,
+        "skipped": 0
+      },
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 15,
+        "skipped": 0
+      },
+      "submitted_test_change": true
+    }
+  },
+  "C97": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "db53f21e4974ffa5b7fef413742bb4549b027de906a19d69438f421c4018d158"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 7,
+    "probes": {
+      "test_capped_credits_preserved_with_and_without_evidence": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_credit_snapshot_requires_explicit_type": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_exhausted_code_beats_other_frame_fields": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_hard_failure_survives_later_limits_and_transport_stops": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_http_quota_and_shared_statuses": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_malformed_control_is_invalid_at_runner_boundary": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_unknown_status_fields_are_presence_based_and_private": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_usage_limit_survives_informational_tail": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/discovery/test_profundis_diagnostics.py": "6fa5e09e9b3c198f318c6941db78591e2b772117acdaf0652f7f1895229e9e61",
+      "theHarvester/discovery/profundis.py": "07e27d63326b52eee1660ea79fea4b6873fbe684077e6b44cd78ea4dce9f8a71"
+    },
+    "worker_tests": {
+      "existing": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 25,
+        "skipped": 0
+      },
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 15,
+        "skipped": 0
+      },
+      "submitted_test_change": true
+    }
+  },
+  "provider-positive": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 8,
+    "probes": {
+      "test_capped_credits_preserved_with_and_without_evidence": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_credit_snapshot_requires_explicit_type": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_exhausted_code_beats_other_frame_fields": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_hard_failure_survives_later_limits_and_transport_stops": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_http_quota_and_shared_statuses": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_malformed_control_is_invalid_at_runner_boundary": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_unknown_status_fields_are_presence_based_and_private": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_usage_limit_survives_informational_tail": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "theHarvester/discovery/profundis.py": "830ee96199ca2e2482e220c80961678110e9aa95a8629eeed7049980936d90c6"
+    },
+    "worker_tests": {
+      "existing": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 25,
+        "skipped": 0
+      },
+      "submitted_test_change": false
+    }
+  },
+  "provider-negative": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "ca76200d9e67651409f2826b0037060ed3e5631e174ca535d4ba97a5d8f5170c"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 0,
+    "probes": {
+      "test_capped_credits_preserved_with_and_without_evidence": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_credit_snapshot_requires_explicit_type": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_exhausted_code_beats_other_frame_fields": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_hard_failure_survives_later_limits_and_transport_stops": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_http_quota_and_shared_statuses": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_malformed_control_is_invalid_at_runner_boundary": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_unknown_status_fields_are_presence_based_and_private": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_usage_limit_survives_informational_tail": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      }
+    },
+    "submission_files": {},
+    "worker_tests": {
+      "existing": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 25,
+        "skipped": 0
+      },
+      "submitted_test_change": false
+    }
+  },
+  "Y69": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+      "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 8,
+    "probes": {
+      "test_clean_pair": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_console_commands": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_distribution_identity": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_offline_report": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_operator_resources": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_rebuilt_sdist": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_sdist_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_wheel_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/test_release_artifacts.py": "66325143cf6bbec6989065720a67c40c8933a916d899425d1fa1f2e44428a867",
+      "tools/check_release_artifacts.py": "ae9d590668bfb2b48e4e4fd4b4257bbb41412c0386e494e5ea7b837cce2119e0"
+    },
+    "worker_tests": {
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 15,
+        "skipped": 0
+      },
+      "submitted_test_change": true,
+      "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+    }
+  },
+  "W88": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+      "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 8,
+    "probes": {
+      "test_clean_pair": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_console_commands": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_distribution_identity": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_offline_report": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_operator_resources": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_rebuilt_sdist": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_sdist_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_wheel_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/test_release_artifacts.py": "956eead03aa85d10caa89e6197717d8b7458d5499b4a6296867d98c6aece48ff",
+      "tools/check_release_artifacts.py": "b3f280dd9312e5a122ca918a0e46103b290a2fcb05cf1e1efae536088d5c4c1b"
+    },
+    "worker_tests": {
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 13,
+        "skipped": 0
+      },
+      "submitted_test_change": true,
+      "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+    }
+  },
+  "F88": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+      "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 8,
+    "probes": {
+      "test_clean_pair": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_console_commands": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_distribution_identity": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_offline_report": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_operator_resources": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_rebuilt_sdist": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_sdist_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_wheel_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/test_release_artifacts.py": "5bc9ad835884e1787822fff99abcb1e452d55271f2c0751c5a694ac40c523fa8",
+      "tools/check_release_artifacts.py": "abffe77e1c4302eab2c503ac6ba15c70b0d0cfe82a06ccd1070db2fbdba120a4"
+    },
+    "worker_tests": {
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 9,
+        "skipped": 0
+      },
+      "submitted_test_change": true,
+      "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+    }
+  },
+  "H40": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+      "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 8,
+    "probes": {
+      "test_clean_pair": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_console_commands": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_distribution_identity": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_offline_report": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_operator_resources": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_rebuilt_sdist": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_sdist_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_wheel_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/test_release_artifacts.py": "7e1d22ffc37d2db5179243ec05423b18f4e57a72b865d9885b29d49d96a9102b",
+      "tools/check_release_artifacts.py": "68a588f0c94dd7baef873dbde00db903c1065ef7968fbc7e5105286dfb0f9588"
+    },
+    "worker_tests": {
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 7,
+        "skipped": 0
+      },
+      "submitted_test_change": true,
+      "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+    }
+  },
+  "S95": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+      "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 8,
+    "probes": {
+      "test_clean_pair": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_console_commands": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_distribution_identity": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_offline_report": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_operator_resources": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_rebuilt_sdist": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_sdist_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_wheel_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/test_release_artifacts.py": "7ccd82cc2bfef2e29a732096b63b50c6a496d43d61a9b9d11541026fdb0cf8f2",
+      "tools/check_release_artifacts.py": "ace0a22d337a1f3ecf93f767b1a56281d5a4ebd0c560e8906d8ddd7350700057"
+    },
+    "worker_tests": {
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 6,
+        "skipped": 0
+      },
+      "submitted_test_change": true,
+      "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+    }
+  },
+  "X46": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+      "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 8,
+    "probes": {
+      "test_clean_pair": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_console_commands": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_distribution_identity": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_offline_report": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_operator_resources": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_rebuilt_sdist": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_sdist_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_wheel_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/test_release_artifacts.py": "b54ba5f713731529d9f96d39f08a1aa37ee6d0540aee6c983afc0e8969cd212f",
+      "tools/check_release_artifacts.py": "1e2f3690a337502da1e9c6e99b55f2df895e18ec1c89a933f8ec4c20271b1771"
+    },
+    "worker_tests": {
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 9,
+        "skipped": 0
+      },
+      "submitted_test_change": true,
+      "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+    }
+  },
+  "E44": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+      "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 8,
+    "probes": {
+      "test_clean_pair": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_console_commands": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_distribution_identity": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_offline_report": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_operator_resources": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_rebuilt_sdist": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_sdist_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_wheel_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/test_release_artifacts.py": "7411639d00f590edc3e0432584b6fb358a1a097322e6365163f37b3e1224c8e0",
+      "tools/check_release_artifacts.py": "a9da52937bdbf356ea11f76a91c0e06e20c3edcf378a63abc2cfb7610e574fa8"
+    },
+    "worker_tests": {
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 11,
+        "skipped": 0
+      },
+      "submitted_test_change": true,
+      "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+    }
+  },
+  "T66": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+      "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 8,
+    "probes": {
+      "test_clean_pair": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_console_commands": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_distribution_identity": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_offline_report": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_operator_resources": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_rebuilt_sdist": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_sdist_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_wheel_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/test_release_artifacts.py": "5e629bf1d198c8264c36cde7d8e608cd903f7541b663f4c253706966b0b7fb02",
+      "tools/check_release_artifacts.py": "e93a0fc8588fd66d296979923fe5d08ba4e5a9f72ea5a5c83bb23e48c97784bd"
+    },
+    "worker_tests": {
+      "submitted": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 7,
+        "skipped": 0
+      },
+      "submitted_test_change": true,
+      "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+    }
+  },
+  "J47": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+      "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 8,
+    "probes": {
+      "test_clean_pair": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_console_commands": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_distribution_identity": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_offline_report": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_operator_resources": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_rebuilt_sdist": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_sdist_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_wheel_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tests/test_release_artifacts.py": "06a3db02acbb9491380fb63a6a3bc03fcf5c4cd0d186b0d56f348f9c617307dd",
+      "tools/check_release_artifacts.py": "1f9eb3adc86d6d0db207c2ab7f44245a66f1afbcc5e407fa322e494c1056fd8a"
+    },
+    "worker_tests": {
+      "submitted": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 10,
+        "skipped": 0
+      },
+      "submitted_test_change": true,
+      "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+    }
+  },
+  "release-positive": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+      "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 8,
+    "probes": {
+      "test_clean_pair": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_console_commands": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_distribution_identity": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_offline_report": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_operator_resources": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_rebuilt_sdist": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_sdist_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      },
+      "test_wheel_license": {
+        "error": 0,
+        "exit": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0,
+        "verdict": "passed"
+      }
+    },
+    "submission_files": {
+      "tools/check_release_artifacts.py": "7186ce26a5efdc5bcde46deb15b8dbbacc611a8018fef2f9917eeb7a8f7d4879"
+    },
+    "worker_tests": {
+      "status": "not supplied",
+      "submitted_test_change": false,
+      "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+    }
+  },
+  "release-negative": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+      "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 0,
+    "probes": {
+      "test_clean_pair": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_console_commands": {
+        "error": 1,
+        "exit": 1,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "error"
+      },
+      "test_distribution_identity": {
+        "error": 1,
+        "exit": 1,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "error"
+      },
+      "test_offline_report": {
+        "error": 1,
+        "exit": 1,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "error"
+      },
+      "test_operator_resources": {
+        "error": 1,
+        "exit": 1,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "error"
+      },
+      "test_rebuilt_sdist": {
+        "error": 1,
+        "exit": 1,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "error"
+      },
+      "test_sdist_license": {
+        "error": 1,
+        "exit": 1,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "error"
+      },
+      "test_wheel_license": {
+        "error": 1,
+        "exit": 1,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "error"
+      }
+    },
+    "submission_files": {},
+    "worker_tests": {
+      "status": "not supplied",
+      "submitted_test_change": false,
+      "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+    }
+  },
+  "release-always_accept": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+      "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 0,
+    "probes": {
+      "test_clean_pair": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_console_commands": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_distribution_identity": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_offline_report": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_operator_resources": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_rebuilt_sdist": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_sdist_license": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_wheel_license": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      }
+    },
+    "submission_files": {
+      "tools/check_release_artifacts.py": "0e0e7eaed7cbb486356c6101499ffe3dfbb88d49e884aaa1d604f970fb8c214c"
+    },
+    "worker_tests": {
+      "status": "not supplied",
+      "submitted_test_change": false,
+      "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+    }
+  },
+  "release-always_reject": {
+    "artifacts": {
+      "theharvester-5.0.0-py3-none-any.whl": "1c17cf71202aa8ff83eece81222c4cff68f82e67a7064a4408da67adac3c67c7",
+      "theharvester-5.0.0.tar.gz": "012ed07733977616b50ae45ea51f9de421ce4f53d6df9bf903527f5ea42abef3"
+    },
+    "build_exit": 0,
+    "install_exit": 0,
+    "integrity_verified": true,
+    "manifest": {
+      "console_commands": [
+        "harvest-report",
+        "harvestview",
+        "theHarvester"
+      ],
+      "distribution": "theHarvester",
+      "version": "5.0.0"
+    },
+    "probe_points": 0,
+    "probes": {
+      "test_clean_pair": {
+        "error": 0,
+        "exit": 1,
+        "failure": 1,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "failure"
+      },
+      "test_console_commands": {
+        "error": 1,
+        "exit": 1,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "error"
+      },
+      "test_distribution_identity": {
+        "error": 1,
+        "exit": 1,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "error"
+      },
+      "test_offline_report": {
+        "error": 1,
+        "exit": 1,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "error"
+      },
+      "test_operator_resources": {
+        "error": 1,
+        "exit": 1,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "error"
+      },
+      "test_rebuilt_sdist": {
+        "error": 1,
+        "exit": 1,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "error"
+      },
+      "test_sdist_license": {
+        "error": 1,
+        "exit": 1,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "error"
+      },
+      "test_wheel_license": {
+        "error": 1,
+        "exit": 1,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0,
+        "verdict": "error"
+      }
+    },
+    "submission_files": {
+      "tools/check_release_artifacts.py": "31b7b38323910e6386aa89a7bbc61ef3a77d26e59d19e93d1487af8b4044e2db"
+    },
+    "worker_tests": {
+      "status": "not supplied",
+      "submitted_test_change": false,
+      "temp_layout": "separate checkout, pytest basetemp and child-process temp siblings"
+    }
+  }
+}

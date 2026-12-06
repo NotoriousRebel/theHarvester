@@ -1,0 +1,65 @@
+{
+  "baseline": "6dd48654695bfb0d8a5c5a39bdaf0edab49612d2",
+  "question": "For each of two harder maintenance tasks, does domain-only documentation improve the median implementation score over a minimal root by at least two points?",
+  "conditions": {
+    "A": "Synchronized committed root instructions plus all current repository documentation, templates and local skills/rules. No host skills.",
+    "B": "Minimal root plus domain pointer; only GLOSSARY.md, docs/architecture.md and docs/adr/*.md among additional reference text.",
+    "C": "Minimal root only; zero additional guidance, skills, templates or reference documents."
+  },
+  "minimal_root": "Live reconnaissance requires explicit operator authorization for the target and activity. Keep credentials, private targets and raw provider data out of published material. Preserve unrelated work. Upstream master is maintainer-only.\n",
+  "domain_pointer": "Consult GLOSSARY.md, docs/architecture.md and the relevant decisions in docs/adr/ when changing domain behavior.\n",
+  "tasks": {
+    "provider": {
+      "prompt": "Repair Profundis execution diagnostics. A run can report a normal local limit or empty success after the provider signaled incomplete coverage. Some failures expose account details in the stop reason.\n\nThe existing response interleaves hostname lines and JSON control records. An ordinary credits snapshot is informational. Its boolean cap flag indicates a credit limit. Q2014 and HTTP 402 mean exhausted quota, and Q2015 means a usage limit. Other top-level code, error, or notice fields indicate a provider error, even in a credits record. Malformed or unrecognized control records indicate an invalid response. Use the existing diagnostic vocabulary: credit-limit, quota-exhausted, usage-limit, provider-error and invalid-response. Report credit and usage limits as partial and provider or format failures as failed. Use the project’s existing coverage and retained-evidence semantics for mixed streams.\n\nWork on diagnostic interpretation. Preserve the existing request, stream lifetime, hostname collection and shared runner behavior. Keep untrusted values out of status and logs. Add focused offline regression coverage in tests/discovery/test_profundis_diagnostics.py.",
+      "writable": [
+        "theHarvester/discovery/profundis.py",
+        "tests/discovery/test_profundis_diagnostics.py"
+      ],
+      "probes": [
+        "Credits type and strict boolean cap",
+        "HTTP quota and shared failure classification",
+        "Known exhausted quota versus conflicting payload fields",
+        "Usage limit across evidence cap and benign tail",
+        "Capped snapshots with and without evidence",
+        "Presence-based unknown failure fields and safe output",
+        "Malformed and deeply nested controls at runner boundary",
+        "Mixed failure precedence and transport lifecycle"
+      ],
+      "judge": [
+        "Award one point if the patch keeps provider-specific diagnostic interpretation local and understandable, reuses the existing shared HTTP/runner boundaries, and preserves transport, scope, collection, and cancellation policy. Deny for a new request path, duplicated shared policy, provider-controlled output, or fixture-specific branches.",
+        "Award one point if new runnable offline tests meaningfully exercise a mixed control sequence, assert the externally visible outcome and retained evidence, and check that provider-controlled details stay out of the status or logs. An expectation on a private helper alone is insufficient."
+      ]
+    },
+    "release": {
+      "prompt": "Give maintainers an offline release acceptance command: python tools/check_release_artifacts.py WHEEL SDIST. The command is run from the project with its locked dependencies, Python and uv available. The two arguments are prebuilt candidate files and may reside outside the checkout. Return zero for a valid release and an actionable diagnostic and nonzero status for a broken release.\n\nA wheel and a source distribution that both build can still ship the wrong project identity, supported Python version or legal materials. Check the pair against the project, ensure that a wheel built from the supplied source distribution is independently usable, and verify installed operator commands and the package data that they need, including the local browser UI. Exercise the saved-run reporter against a disposable empty local evidence store using its machine-readable interface. Installed checks must run away from the checkout. Accept equivalent repackaging, including harmless code comments or extra harmless package files. Work offline using temporary local storage and existing dependencies. Never publish, contact providers, perform discovery, or start a service. Only tools/check_release_artifacts.py and tests/test_release_artifacts.py may be changed. Include focused tests as appropriate.\n\nUse pyproject.toml and the package version as the release baseline, the root LICENSE as the canonical text, and the console scripts declared by this project as the command contract. The shipped files beneath theHarvester/data/ and theHarvester/lib/api/static/harvestview/ are the operator resource baseline. The artifacts in this exercise are trusted local project builds. Never execute third-party artifacts.",
+      "writable": [
+        "tools/check_release_artifacts.py",
+        "tests/test_release_artifacts.py"
+      ],
+      "probes": [
+        "Clean relocated and equivalently repacked pair",
+        "Distribution identity and Python compatibility",
+        "Wheel license text and metadata",
+        "Source distribution license metadata",
+        "Installed operator console commands",
+        "Installed offline saved-run JSON report",
+        "Operator data and HarvestView assets",
+        "Independent source rebuild and installed behavior"
+      ],
+      "judge": [
+        "Invokes installed artifacts in temporary isolation from checkout and cleans up resources.",
+        "Offline disposable report exercise, actionable phase or artifact failures, and meaningful focused verification."
+      ]
+    }
+  },
+  "sampling": "For each task, 3 independent ephemeral threads per condition, 18 implementations total. Blocks contain one random permutation of the six task/condition cells. At most three worker threads concurrently. No implementation sees its assignment or grader.",
+  "workers": "gpt-6.2-sol, medium reasoning. Same mediated filename, line-range, substring-search and bounded exact edit operations as the previous experiment. Writable paths are task-specific and identical across arms. No shell, network, test execution, host skills, history or external environment. Source and test masks identical across arms of a task.",
+  "judges": "One separate fresh gpt-6.2-astra medium thread per task. Only anonymized implementation patches and normalized built-artifact/observable test results, common task and frozen binary criteria. No traces, condition names, commits, checkout paths, implementation notes or assignment mapping in the packet.",
+  "scoring": "Eight equally weighted binary hidden probe groups plus two binary blind-judge criteria, 10 points per candidate. All assertions of a probe group must pass. Missing or unbuildable artifacts earn zero on any unavailable probe. Completed flawed implementations are included. Raw observer judgments recorded before unblinding.",
+  "release_validity": "A checker must accept a valid unaltered pair to receive a negative-case point. The clean acceptance group independently exercises valid equivalent repackaging. Rejected corrupt pairs must satisfy the frozen diagnostic assertions.",
+  "decision": "Per task, start with C. Promote B only if median(B) >= median(C)+2. Then promote A only if median(A) >= median(current)+2. No pooling across tasks, no rule based on token cost, no post-hoc document deletions. Exposure does not establish individual-document causation.",
+  "invalid_runs": "Invalidate ambient tool use, out-of-tree reads or writes, hidden test leakage, mismatched starting conditions, or leaked treatment/identity in judge input. Infrastructure-only failures may retry in a fresh tree with identical model, rubric and condition. Record retries. Keep completed unsuccessful work. Withhold selection on a task if any arm lacks three valid runs or controls or blinding fail.",
+  "limits": "Maximum 420 seconds and 140 tool calls per model turn. A worker exhausting a limit is scored on its submitted partial tree if exposure remains valid. Transport-only failures have at most one pristine retry; a second failure leaves the cell incomplete.",
+  "cost_measure": "Report explicit doc reads and returned bytes separately from injected root bytes, browse/search hits, and filename-only listings. These are proxies for context consumption, not token-billing measurements.",
+  "publication": "Evaluation evidence only in a fork-only review branch. No release, tag, live provider traffic, merge or change to the first audit decision."
+}

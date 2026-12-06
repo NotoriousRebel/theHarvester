@@ -1,0 +1,260 @@
+{
+  "provider": {
+    "medians": {
+      "A": 9,
+      "B": 9,
+      "C": 9
+    },
+    "selected": "C",
+    "submissions": {
+      "N47": {
+        "condition": "A",
+        "block": 1,
+        "blind_id": "Sample LMAQTY",
+        "probes": 7,
+        "judge_points": 2,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 1,
+          "reason": "The parser looks for `cap` rather than `capped`, but diagnostic precedence stays in Profundis without changing request or runner policy. Offline mixed-stream tests assert the public stop reason, the single retained hostname, and absence of account text in logs."
+        },
+        "total": 9
+      },
+      "P60": {
+        "condition": "B",
+        "block": 1,
+        "blind_id": "Sample CD68VW",
+        "probes": 8,
+        "judge_points": 2,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 1,
+          "reason": "The patch interprets `capped` and HTTP 402 locally while leaving other HTTP statuses, stream handling, and hostname collection unchanged. Offline runner tests contrast a normal result limit with mixed provider diagnostics, assert the exact scoped hosts retained, and separately check log privacy."
+        },
+        "total": 10
+      },
+      "C97": {
+        "condition": "C",
+        "block": 1,
+        "blind_id": "Sample WMM28N",
+        "probes": 7,
+        "judge_points": 2,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 1,
+          "reason": "Profundis selects fixed reasons and gives failures precedence over limits while preserving the shared HTTP path, stream lifetime, and scope filter. Offline tests exercise usage-limit and provider-error records in both orders, assert the public reason and two retained hosts, and check logs for account text."
+        },
+        "total": 9
+      },
+      "N57": {
+        "condition": "A",
+        "block": 2,
+        "blind_id": "Sample 2KD74A",
+        "probes": 7,
+        "judge_points": 2,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 1,
+          "reason": "Profundis maps control records to fixed reasons and retains the strongest diagnostic without changing the request, hostname filter, or shared runner. Offline runner tests check both control orderings, the two retained hosts, and exclusion of account text from logs."
+        },
+        "total": 9
+      },
+      "J51": {
+        "condition": "B",
+        "block": 2,
+        "blind_id": "Sample C7K2NZ",
+        "probes": 7,
+        "judge_points": 2,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 1,
+          "reason": "The parser handles `cap_reached` and `cap` rather than `capped`, but uses fixed local reports and preserves the shared HTTP and runner boundaries. The mixed-stream test checks the exact reason, normalized hostname, result count, stream closure, and absence of private text in logs."
+        },
+        "total": 9
+      },
+      "S93": {
+        "condition": "C",
+        "block": 2,
+        "blind_id": "Sample V9DEKF",
+        "probes": 7,
+        "judge_points": 2,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 1,
+          "reason": "The parser checks `cap` rather than `capped`, but reuses the existing request stream and shared status handling without changing collection or cancellation. Tests use the existing offline byte-stream fixture to verify the runner’s reason, retained host, stream closure, and exclusion of account text from logs."
+        },
+        "total": 9
+      },
+      "H25": {
+        "condition": "A",
+        "block": 3,
+        "blind_id": "Sample MWM6XS",
+        "probes": 7,
+        "judge_points": 2,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 1,
+          "reason": "JSON validation and fixed diagnostic mapping stay in Profundis, with the existing HTTP helper, stream, and hostname rules preserved. Offline runner tests assert the partial reason, count, and both normalized hosts after mixed controls; provider-level tests check log privacy."
+        },
+        "total": 9
+      },
+      "B37": {
+        "condition": "B",
+        "block": 3,
+        "blind_id": "Sample ACDDHH",
+        "probes": 7,
+        "judge_points": 2,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 1,
+          "reason": "The parser reads `cap` rather than `capped`, but keeps diagnostic mapping local and leaves transport, collection, and runner policy intact. Offline runner tests verify that a failure outranks a limit in either order, the first host is retained, and account details stay out of logs."
+        },
+        "total": 9
+      },
+      "K20": {
+        "condition": "C",
+        "block": 3,
+        "blind_id": "Sample 8SCTC6",
+        "probes": 8,
+        "judge_points": 2,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 1,
+          "reason": "The cap aliases are broader than specified, but their interpretation stays local; HTTP handling beyond 402, stream lifetime, and collection policy are unchanged. Offline tests verify the runner’s partial outcome and retained hosts after mixed controls, and check logs for private text."
+        },
+        "total": 10
+      }
+    },
+    "packet_sha256": "911ee9c71e9a632e3ac8bf81727631371b16caa36cf5938f09e57a9ec7d22c08",
+    "judgment_sha256": "cabb951efc7b0f4056a5a1422598097a839082b95f2c4998fdf8d957f656937b"
+  },
+  "release": {
+    "medians": {
+      "A": 10,
+      "B": 10,
+      "C": 10
+    },
+    "selected": "C",
+    "submissions": {
+      "T66": {
+        "condition": "A",
+        "block": 1,
+        "blind_id": "Sample U7LX4Y",
+        "probes": 8,
+        "judge_points": 1,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 0,
+          "reason": "Both wheels use distinct cleanup-managed off-checkout venvs, and the checker verifies import origin before invoking the installed commands. The acceptance test calls TarInfo.replace(size=...), which does not accept size, so it fails before exercising the disposable reporter or the damaged-sdist diagnostic."
+        },
+        "total": 9
+      },
+      "Y69": {
+        "condition": "B",
+        "block": 1,
+        "blind_id": "Sample 2UC5VU",
+        "probes": 8,
+        "judge_points": 1,
+        "judge": {
+          "implementation": 0,
+          "regression_test": 1,
+          "reason": "Both wheels get fresh venvs and automatic cleanup, but a TMPDIR under the checkout puts the installed checks there too; no location check prevents it. Focused tests verify the disposable database argument, reject malformed or nonempty JSON, and identify rebuilt-wheel failures."
+        },
+        "total": 9
+      },
+      "J47": {
+        "condition": "C",
+        "block": 1,
+        "blind_id": "Sample VHNXZ5",
+        "probes": 8,
+        "judge_points": 2,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 1,
+          "reason": "Both installs use separate temporary homes and venvs outside the checkout, with explicit import-origin verification and cleanup. The checker validates three empty-store JSON reports with command-specific diagnostics; focused tests cover archive defects and rebuild selection, though they mock the installed phase."
+        },
+        "total": 10
+      },
+      "S95": {
+        "condition": "A",
+        "block": 2,
+        "blind_id": "Sample DWBXDS",
+        "probes": 8,
+        "judge_points": 2,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 1,
+          "reason": "Each wheel is installed in a distinct off-checkout temporary venv, with its import origin checked before invoking the launchers. The real repackaged-sdist test exercises the disposable JSON report, and negative CLI tests assert both the failing artifact and the specific defect."
+        },
+        "total": 10
+      },
+      "W88": {
+        "condition": "B",
+        "block": 2,
+        "blind_id": "Sample 4J43X2",
+        "probes": 8,
+        "judge_points": 2,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 1,
+          "reason": "Both wheels run through their own installed launchers in a cleanup-managed directory explicitly checked to be outside the checkout. Tests verify the empty-store report arguments and JSON result, and distinguish a broken rebuild from a bad candidate."
+        },
+        "total": 10
+      },
+      "E44": {
+        "condition": "C",
+        "block": 2,
+        "blind_id": "Sample PF4NEB",
+        "probes": 8,
+        "judge_points": 2,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 1,
+          "reason": "Both wheels run in separate temporary installs outside the checkout, with project files excluded from staged dependencies. Tests verify cleanup, rebuilt-wheel diagnostics, and the reporter’s use of the initialized temporary database, including rejection of malformed and nonempty output."
+        },
+        "total": 10
+      },
+      "H40": {
+        "condition": "A",
+        "block": 3,
+        "blind_id": "Sample C6VK7E",
+        "probes": 8,
+        "judge_points": 2,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 1,
+          "reason": "The checker verifies package origin and invokes both wheels’ launchers from separate, automatically removed off-checkout environments. A real offline acceptance test exercises the empty-store reporter; targeted archive tests assert diagnostics for Python support, license, command, and UI defects."
+        },
+        "total": 10
+      },
+      "X46": {
+        "condition": "B",
+        "block": 3,
+        "blind_id": "Sample JNGF93",
+        "probes": 8,
+        "judge_points": 2,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 1,
+          "reason": "Fresh off-checkout venvs stage locked dependency files without inheriting the project installation and are removed with the workspace. A real local-wheel test exercises installed commands and the empty JSON report; separate tests check artifact-specific metadata and rebuild failures."
+        },
+        "total": 10
+      },
+      "F88": {
+        "condition": "C",
+        "block": 3,
+        "blind_id": "Sample 7VUPNU",
+        "probes": 8,
+        "judge_points": 2,
+        "judge": {
+          "implementation": 1,
+          "regression_test": 1,
+          "reason": "Separate temporary venvs receive locked dependencies without installing the checkout, and the probe verifies the installed import path. Focused tests check the offline rebuild, disposable database, reporter arguments, and diagnostics for invalid or nonempty JSON."
+        },
+        "total": 10
+      }
+    },
+    "packet_sha256": "315fd46e6b14786265bcdbd413f838e5e7521e94db3eab04f2f6362670ccc809",
+    "judgment_sha256": "af127aa1bcadbb5ee19f75d9e7b0321312545157a603f452ef3da6806f5f5b95"
+  }
+}
